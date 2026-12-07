@@ -1,0 +1,718 @@
+\ifdefined\XeTeXrevision\else
+\pdfoutput=1
+\fi
+\documentclass[11pt]{amsart}
+
+\ifdefined\XeTeXrevision\else
+\usepackage[utf8]{inputenc}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\emergencystretch=1.5em
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\GLV}{\textup{GLV}}
+\newcommand{\GLS}{\textup{GLS}}
+\newcommand{\HNP}{\textup{HNP}}
+\newcommand{\BKZ}{\textup{BKZ}}
+\newcommand{\LLL}{\textup{LLL}}
+\newcommand{\SVP}{\textup{SVP}}
+\newcommand{\FFT}{\textup{FFT}}
+\newcommand{\oneD}{\textup{1D}}
+\newcommand{\twoD}{\textup{2D}}
+\newcommand{\fourD}{\textup{4D}}
+\newcommand{\eeff}{\ensuremath{e_{\mathrm{eff}}}}
+\newcommand{\etot}{\ensuremath{e_{\mathrm{tot}}}}
+\newcommand{\tcrit}{\ensuremath{t_{\mathrm{crit}}}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\modsym}{\mathbin{\mkern1mu\mathrm{mod}_{\mathrm{sym}}\mkern1mu}}
+\newcommand{\curve}[1]{{\upshape\ttfamily #1}}
+\newcommand{\code}[1]{{\upshape\texttt{\nolinkurl{#1}}}}
+
+\pdfstringdefDisableCommands{%
+  \def\GLV{GLV}%
+  \def\GLS{GLS}%
+  \def\HNP{HNP}%
+  \def\BKZ{BKZ}%
+  \def\LLL{LLL}%
+  \def\SVP{SVP}%
+  \def\FFT{FFT}%
+  \def\oneD{1D}%
+  \def\twoD{2D}%
+  \def\fourD{4D}%
+  \def\eeff{e\_eff}%
+  \def\etot{e\_tot}%
+  \def\tcrit{t\_crit}%
+  \def\curve#1{#1}%
+  \def\code#1{#1}%
+  \def\texttt#1{#1}%
+  \def\textup#1{#1}%
+}
+\hypersetup{%
+  pdftitle={Endomorphism, 2-Adic, and Solinas Lattice Cryptanalysis of the Hidden Number Problem on Pairing, Cycle, and Passkey Curves},%
+  pdfauthor={Ahmad Shadid (BlackBit)},%
+  pdfsubject={Cryptography and Security (cs.CR)},%
+  pdfkeywords={BLS12-381, BLS12-377, BW6-761, Pallas, Vesta, Bandersnatch, NIST P-256, secp256r1, 4D-GLV, Solinas primes, Hidden Number Problem, Web3 security, zero-knowledge systems}%
+}
+
+\title[Endomorphism, 2-Adic, and Solinas Lattice Cryptanalysis of the HNP]{Endomorphism, 2-Adic, and Solinas Lattice Cryptanalysis of the Hidden Number Problem on Pairing, Cycle, and Passkey Curves}
+
+\author[A. Shadid]{Ahmad Shadid}
+\address{BlackBit}
+\email{5@blackbit.sh}
+\thanks{Affiliation: BlackBit (\texttt{5@blackbit.sh}).}
+\date{December 2026}
+\subjclass[2020]{94A60, 11G05, 11R18, 11Y16}
+\keywords{BLS12-381, BLS12-377, BW6-761, Pallas, Vesta, Bandersnatch, NIST P-256, secp256r1, 4D-GLV, Solinas primes, Hidden Number Problem, Web3 security, zero-knowledge systems}
+
+\begin{document}
+
+\begin{abstract}
+Elliptic curves across Web3, ZK systems, VRFs, MPC, and passkeys (\curve{BLS12-381} $G_1/G_2$, \curve{BLS12-377}, $377$-bit \curve{BW6-761}, \curve{Pallas}/\curve{Vesta}, \curve{RedPallas}, \curve{BN254}, \curve{Grumpkin}, \curve{Bandersnatch}, and \curve{NIST~P-256}/\curve{secp256r1}) pair \GLV/\GLS\ endomorphisms with $2$-adic NTT orders or Solinas primes. Separating immune deterministic BLS and SNARK blinding, we prove five results for randomized-nonce Hidden Number Problem (\HNP) protocols: (1)~the ZK $2$-Adicity Dichotomy, where NTT cycles (\curve{Pallas}/\curve{Vesta}), BLS curves (\curve{BLS12-381}, \curve{BLS12-377}), and outer chains (\curve{BW6-761}, $n_{\mathrm{BW6}}=p_{\mathrm{BLS377}}$) collapse to slope-$1.0$ ($v_2\in\{32,46,47\}$, $\eeff=e+O(1)$) while \curve{BN254} escapes to $e/2$; (2)~$\Z[\sqrt{-2}]$ unification and clamping hazards for cofactor-$4$ \curve{Bandersnatch} and quotients (\curve{Banderwagon}, \curve{decaf377}, \curve{Ristretto255}); (3)~Solinas polynomials restoring the upper $128\mathrm{b}$ of \curve{NIST~P-256} ($4\times$ naive); (4)~quaternion/rank-$3$ obstructions and the $\Z[\zeta_{12}]$ \fourD-\GLV\ dual basis on \curve{BLS12-381} $G_2$ ($4\times$ $2$-adic amplification on $4$ limbs, $6\times$ rotation); and (5)~zero-sieve $4B$-bit multi-spectrum extraction.
+
+Local synthetic benchmarks verify $0.237$--$1.983\,\mathrm{s}$ on-curve GMP-\LLL\ recoveries on seven curves up to $377$-bit \curve{BW6-761}. On \curve{BLS12-381} $G_2$, simulations yield a $255$-bit single-sieve Domino Avalanche ($400.1\,\mathrm{s}$ sieve, $0.816\,\mathrm{s}$ \LLL) and B200 locks at $4\times 2.50\mathrm{b}$ ($+14.115\sigma$), $0.750\mathrm{b}$/limb ($M=512, +18.985\sigma, p_{\mathrm{FWER}}=1.01\times 10^{-67}$), and $0.6125\mathrm{b}$/limb ($99.039\%$ random, $B=48, 281.47\mathrm{T}$ bins, $+14.356\sigma$), plus $0.03687\,\mathrm{b}$/trace timing extraction and $0.249\,\mathrm{s}$ 2PC unmasking. Constant-time Joye--Tunstall \GLV\ and RFC~6979 nonces mitigate all vectors ($0/10$ controls) across Ethereum (\curve{EIP-7951}/\allowbreak\curve{RIP-7212}, DVT/DKG), Mina, Zcash, Aleo, Penumbra, Linea/Celo, Polkadot, Aztec, Solana, and Starknet.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Threat Scope}
+\label{sec:intro}
+
+Cryptographic infrastructure across modern Web3 networks has diversified rapidly beyond Bitcoin's single \curve{secp256k1} curve~\cite{sec2}. Zero-knowledge Layer-1 blockchains and Layer-2 rollups, recursive proof-composition chains, verifiable random functions (VRFs), distributed key generation (DKG) ceremonies, threshold custody systems, and WebAuthn/passkey smart accounts rely on pairing-friendly families (\curve{BLS12-381}~\cite{bls2003,blstlib}, \curve{BLS12-377}~\cite{zexe2020}, \curve{BW6-761}~\cite{bw6761}, \curve{BN254}~\cite{bn2006}), prime-order $2$-cycles (\curve{Pallas}/\allowbreak\curve{Vesta}~\cite{pastacurves,zcashspec}, \curve{Grumpkin}, \curve{secq256k1}~\cite{kothapalli2022nova}), SNARK-embedded Twisted Edwards curves (\curve{Bandersnatch}~\cite{ringvrf2023,bandersnatch2021}, \curve{Jubjub}~\cite{zcashspec}, \curve{BabyJubjub}, \curve{decaf377}), and hardware-enclave FIPS curves (\curve{NIST~P-256}/\allowbreak\curve{secp256r1}~\cite{eip7951,solinas1999}).
+
+To meet proving and verification throughput targets, implementations of these curves combine two algebraic structures: (i)~Gallant--Lambert--Vanstone (\GLV) and Galbraith--Lin--Scott (\GLS) endomorphism scalar decompositions~\cite{gls2009,glv2001}, which split an $\ell_n$-bit scalar $k$ into two or four shorter limb coordinates; and (ii)~highly $2$-adic, Number-Theoretic Transform (NTT)-friendly subgroup orders $2^s \mid (n-1)$ ($s \in \{28, 32, 46, 47\}$) or generalized-Mersenne Solinas field primes~\cite{solinas1999}. Classical lattice and Fourier attacks on the Hidden Number Problem (\HNP)~\cite{albrechtheninger2021,aranha2014glv,ladderleak2020,bleichenbacher2000,bonehvenkatesan1996,howgravesmart2001,minerva2020,tpmfail2020,nguyen2003} largely treat nonces either as \oneD\ integers modulo $n$ or through unrotated \twoD\ MSB projections on \curve{secp256k1} (where $v_2(n-1)=6$, the reduced \GLV\ basis has $2$-adic valuation at most $3$, and the endomorphism ring has quadratic rank~$2$). Meanwhile, widely deployed open-source ZK libraries---including prover-oriented variable-time \GLV\ Shamir and wNAF scalar multiplication in \curve{arkworks}~\cite{arkworks} (v0.5.0) and \curve{gnark-crypto}~\cite{gnarkcrypto} (v0.22.0), as well as \oneD\ \code{Add::add} \code{is_identity()} early returns in \curve{pasta\_curves}~\cite{pastacurves} (v0.5.2)---intentionally optimize proving throughput on public/witness scalars, inadvertently exposing \oneD\ or limb-level timing side channels when downstream signing, VRF, or DKG code invokes them on secret scalars.
+
+In this work, we show that the interaction between endomorphism rings, NTT $2$-adicity, and Solinas prime geometry creates three severe cryptanalytic amplification mechanisms that \emph{do not exist on \curve{secp256k1}} (writing $v_2 := \max(v_2(a_1),v_2(b_1),v_2(a_2),v_2(b_2))$ for the maximum $2$-adic valuation of the reduced \GLV\ basis):
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{High-$2$-adicity slope-$1.0$ collapse ($v_2 \in \{32, 46, 47\}$):}
+NTT-friendly $j=0$ cycles (\curve{Pallas}, \curve{Vesta}), cyclotomic BLS families (\curve{BLS12-381}, \curve{BLS12-377}), and BLS outer pairing chains (\curve{BW6-761}) force powers of two up to $2^{47}$ directly into their reduced \GLV\ basis vectors. This doubles the generic \twoD\ Minkowski $e/2$ recovery rate to full \emph{slope-$1.0$ super-amplification} ($\eeff = e + O(1)$) for single-limb LSB leaks up to $47$ bits, while non-cycle \curve{BN254} provably escapes (Theorem~\ref{thm:zk_dichotomy}).
+\item \textbf{Quartic $\Z[\zeta_{12}]$ \fourD-\GLV\ amplification and single-sieve Domino Avalanche:}
+On \curve{BLS12-381} $G_2$, the commutative quartic endomorphism ring $\Z[\zeta_{12}]$ yields $4\times$ $2$-adic super-amplification across \emph{all four} $64$-bit limbs simultaneously (overcoming the generic $e/4$ rate; Theorem~\ref{thm:4dglv}) and enables zero-sieve $4B$-bit multi-spectrum key extraction (Corollary~\ref{cor:multispectrum}), collapsing a full $255$-bit private key from a single \oneD\ lattice sieve.
+\item \textbf{Beyond-$j=0$ $\Z[\sqrt{-2}]$ cofactor-$4$ lattices and \curve{NIST~P-256} Solinas windows:}
+Twisted Edwards \curve{Bandersnatch} ($j=8000, D=-8, \cl(-8)=1$, cofactor $h=4$; Corollary~\ref{cor:bandersnatch}) and Solinas polynomial multipliers on \curve{NIST~P-256} (restoring the entire $128$-bit upper half to $7.50$--$8.00\mathrm{b}$ zero-loss interior-byte recovery; Theorem~\ref{thm:solinas}) extend unified dual-multiplier cryptanalysis across non-$j=0$, cofactor-$4/8$, and non-CM passkey/HSM ecosystems.
+\end{enumerate}
+
+\subsection{Strict Protocol Threat-Model Separation}
+\label{subsec:threat_sep}
+
+Because pairing and ZK curves serve fundamentally different roles across consensus, state commitments, proving, and wallet authentication, rigorous threat-model separation is essential:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Provably immune nonce-free consensus BLS and proof/commitment blinding.}
+Standard Ethereum Beacon Chain consensus (ETH2 attestations, block proposals, and sync committees), core EigenLayer \curve{BN254} operator BLS signatures, Filecoin, Chia, and Aptos/Sui validator consensus use \emph{deterministic} hash-to-curve BLS signatures $\sigma = [d]H(m)$ with \textbf{zero ephemeral nonces}; they never emit \HNP\ congruences and are \textbf{completely immune} to nonce-bias cryptanalysis. Likewise, deterministic Verkle/Pedersen state commitments (\curve{EIP-6800}) and random witness-blinding scalars in Groth16~\cite{groth2016}, PLONK~\cite{plonk2019}, Halo~2, and Nova/CycleFold~\cite{kothapalli2022nova} mask commitments (such as $[A]_1 + r_{\mathrm{blind}}[\delta]_1$) rather than producing public linear congruences modulo $n$ against a fixed secret $d$.
+\item \textbf{Directly vulnerable randomized-scalar linear-\HNP\ protocols.}
+Our algebraic amplifiers apply wherever a fixed secret key $d \in \Z/n\Z$ (or persistent threshold share $d_j$) participates in repeated randomized-scalar linear congruences $u_i + t_i d \equiv \sigma_i k_i \pmod n$:
+  \begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+  \item \emph{ZK-native L1 Schnorr, RedDSA, ZK-identity EdDSA, and VRF signing:} Mina Protocol L1 account Schnorr signatures and Ouroboros Samasika VRFs over \curve{Pallas}; Zcash Orchard \curve{ZIP-312} Re-Randomized \curve{FROST} signing (against quorum coordinators/insiders), Sapling \curve{RedJubjub}, and Namada \curve{MASP}~\cite{rfc9591,zcashspec,frost2020}; Polkadot \curve{SASSAFRAS}/\allowbreak\curve{JAM} (\curve{Safrole}) \curve{Bandersnatch} Ring-VRFs~\cite{ringvrf2023} and \curve{Sr25519} randomized Schnorr; Aleo \curve{snarkVM} L1 account Schnorr and Penumbra \curve{decaf377-frost} signing; Aztec/Noir smart-account Schnorr over \curve{Grumpkin}; and \curve{BabyJubjub} EdDSA/threshold credentials across World~ID (\curve{Semaphore}), Privado~ID/Polygon~ID (\code{circomlib}), Railgun, and MACI.
+  \item \emph{Pairing-curve resharing DLEQs, DKG operator keys, VRFs, and anonymous credentials:} Multi-session proactive resharing Chaum--Pedersen DLEQ transcripts and reused static operator authentication Schnorr keys across Pedersen/Feldman DKG ceremonies (in Ethereum DVT clusters such as Obol/SSV, threshold beacons such as Drand, DFINITY/Internet Computer \curve{NiDKG}, Aptos randomness DKG, and EigenLayer AVSs such as ARPA \curve{Randcast} and Lagrange), \curve{BBS+} selective-disclosure/blind-issuance Sigma proofs and threshold \curve{BBS+} signing (Dock, Mattr, SpruceID), and adaptor signatures over \curve{BLS12-381} $G_1/G_2$, \curve{BLS12-377}, and \curve{BW6-761}.
+  \item \emph{Multiplicative two-party, dWallet, and threshold bridge signing:} Lindell~\cite{lindell2017} and DKLS~\cite{dkls2018} multiplicative-2PC signing ($k \equiv k_A k_B \pmod n$, deployed across Silence Laboratories \curve{DKLS}, BitGo, Vultisig, MetaMask Snaps, and Sui/Ika \code{dWallet} 2PC-MPC) and threshold \curve{Ed25519}/\curve{FROST} wallets~\cite{rfc9591,rfc8032} across Solana, Sui, Aptos, NEAR Chain Signatures, Axelar, and Cosmos.
+  \item \emph{Passkey, WebAuthn, and enclave WaaS ECDSA:} Ethereum \curve{EIP-7951} and Layer-2 \curve{RIP-7212} (\code{0x0100}) smart accounts (\curve{ERC-4337} and \curve{EIP-7702} across Base, Arbitrum, Optimism, zkSync~Era \curve{SSO}, Scroll, Linea, Taiko, Polygon~zkEVM, and Monad; ZeroDev \curve{Kernel}, Biconomy, Ithaca \curve{Porto}, Coinbase Smart Wallet, and Safe Passkeys)~\cite{eip7951}, Starknet, Solana \curve{SIMD-0075}, TON, Cosmos, Sui/Aptos passkeys, and cloud enclave WaaS / HSM signers (Turnkey, Privy, Dfns, Dynamic, Lit Protocol) over \curve{NIST~P-256} (\curve{secp256r1}), \curve{P-384}, and \curve{P-521}.
+  \end{enumerate}
+\end{itemize}
+
+\subsection{Ethical and Experimental Safety Invariant}
+Every private-key recovery and GPU prefix-lock experiment in this paper executes exclusively on freshly generated local synthetic keys; no mainnet wallets, live validator keys, or third-party production services were targeted. All benchmarks evaluate conditional nonce-leakage and noiseless timing-predicate models to quantify exact cryptanalytic recovery thresholds rather than empirical field measurements of live hardware or deployed wallets. Every vulnerability benchmark is paired with baseline \oneD/legacy controls ($w=1$ or $w_1$) and constructive defensive controls using branchless constant-time Joye--Tunstall~\cite{joyetunstall2009} regular \GLV\ recoding ($0/4$ false positives) and RFC~6979~\cite{rfc6979} / uniform clean nonces ($0/6$ false positives; $0/10$ combined).
+
+\section{Preliminaries: Linear HNP Reductions, Dual-GLV Geometry, and Spectral Estimation}
+\label{sec:prelim}
+
+To make all subsequent proofs self-contained, we formalize the linear-\HNP\ congruence shared by Web3 signing and proof protocols, prove the universal \twoD\ Minkowski Diophantine and $2$-adic congruence-sublattice bound, and specify our primal-lattice and partial-dual spectral estimators.
+
+\subsection{Linear HNP Congruences and Primal Kannan Embedding}
+\label{subsec:hnp}
+
+Let $G = \langle P \rangle$ be a prime-order subgroup of odd prime order $n$ on an elliptic curve $E/\F_q$ ($q = p^k$), and let $Q = [d]P$ be a fixed secret key $d \in [1, n-1]$. Across randomized-nonce protocols, each transcript $i \in \{1,\dots,M\}$ yields public scalars $(u_i, t_i) \in (\Z/n\Z)^2$ and a sign $\sigma_i \in \{+1, -1\}$ satisfying
+\begin{equation}
+\label{eq:hnp_cong}
+u_i + t_i d \;\equiv\; \sigma_i k_i \pmod n,
+\end{equation}
+where $k_i \in [1, n-1]$ is the ephemeral scalar:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \emph{ECDSA (\curve{NIST~P-256}, \curve{secp256k1}, pairing testbeds):} From $s_i \equiv k_i^{-1}(h_{m,i} + r_i d) \pmod n$ with message hash $h_{m,i}$ (where $\sigma_i = \pm 1$ if low-$S$ normalization is enforced, and $\sigma_i = +1$ otherwise), setting $u_i \equiv h_{m,i} s_i^{-1} \pmod n$ and $t_i \equiv r_i s_i^{-1} \pmod n$ yields \eqref{eq:hnp_cong}.
+\item \emph{Schnorr, RedDSA, FROST, DKG PoK, and Chaum--Pedersen DLEQ/VRF (\curve{Pallas}, \curve{RedPallas}, \curve{Bandersnatch}, \curve{Grumpkin}, \curve{BLS12-381}):} From $s_i \equiv \sigma_i k_i + c_{\mathrm{FS},i} d \pmod n$ with Fiat--Shamir challenge $c_{\mathrm{FS},i}$ ($\sigma_i = \pm 1$ under even-$y$, $x$-only normalization, $\sigma_i = +1$ under standard point encoding), setting $u_i \equiv s_i \pmod n$ and $t_i \equiv -c_{\mathrm{FS},i} \pmod n$ yields \eqref{eq:hnp_cong}.
+\item \emph{Multiplicative 2PC ECDSA (\curve{Lindell'17}/\curve{DKLS}~\cite{dkls2018,lindell2017}):} With joint nonce $k_i \equiv k_{A,i} k_{B,i} \pmod n$, an insider co-signer holding $k_{A,i}$ multiplies \eqref{eq:hnp_cong} by $k_{A,i}^{-1} \bmod n$, unmasking $k_{B,i}$ directly.
+\end{itemize}
+Centering $u_i$ by any known public pre-multiplied nonce midpoint $C_{\mathrm{mid},i}$ (when $\sigma_i = +1$, and $C_{\mathrm{mid},i}=0$ when $\sigma_i \in \{\pm 1\}$ is unknown) and multiplying \eqref{eq:hnp_cong} by an invertible per-signature dual multiplier $w_i \in (\Z/n\Z)^\times$ produces the transformed \oneD\ \HNP\ congruence $w_i(u_i - C_{\mathrm{mid},i}) + (w_i t_i) d \equiv \varepsilon_i \pmod n$ with $\varepsilon_i \equiv \sigma_i w_i(k_i - C_{\mathrm{mid},i}) \pmod n$. When $|\varepsilon_i| \le B_{\mathrm{err}}$ across $m$ transcripts ($B_{\mathrm{err}} \approx n / 2^{\eeff + 1}$ for \oneD\ uniform residuals and $\le n / 2^{\eeff + 0.5}$ for worst-case $\ell_1$ sums of two independent \GLV\ limbs), Kannan's $(m+2)$-dimensional primal embedding lattice~\cite{bonehvenkatesan1996,howgravesmart2001,nguyen2003} generated by the rows of
+\[
+\mathcal{B}_{\mathrm{HNP}} \;=\;
+\begin{pmatrix}
+n I_m & 0 & 0 \\
+w_1 t_1 \;\cdots\; w_m t_m & B_{\mathrm{err}}/n & 0 \\
+w_1(u_1 - C_{\mathrm{mid},1}) \;\cdots\; w_m(u_m - C_{\mathrm{mid},m}) & 0 & B_{\mathrm{err}}
+\end{pmatrix}
+\]
+(cleared to $\Z^{(m+2)\times(m+2)}$ via integer scale $S = 2^{14}$ with $\max(1,\lfloor S B_{\mathrm{err}}/n\rfloor)$ on column $m+1$) contains the short target vector $(\varepsilon_1,\dots,\varepsilon_m,\, d B_{\mathrm{err}}/n,\, B_{\mathrm{err}})$ of Euclidean norm $\approx \sqrt{(m+4)/3}\,B_{\mathrm{err}}$, recoverable via exact arbitrary-precision GMP-\LLL~\cite{lll1982} whenever $\eeff \cdot m \gtrsim \log_2 n + O(m^2 \log \delta_{\LLL})$. All \LLL\ row indices reported in this paper are $0$-indexed ($0,\dots,\dim-1$): in full-range \HNP\ ($d \in [1,n-1)$), the homogeneous modular-period vector $(0,\dots,0, B_{\mathrm{err}}, 0)$ of norm $B_{\mathrm{err}}$ deterministically occupies Row~$0$, placing the inhomogeneous target vector at Row~$1$ (or near Row~$\dim-1$ via Babai size-reduction near the \LLL\ root-Hermite horizon), whereas prefix-centered Round-$2$ lattices eliminate the short period vector and land directly on Row~$0$.
+
+\subsection{Dual-GLV Frequency Geometry and Universal 2D Minkowski Reduction}
+\label{subsec:minkowski}
+
+Let $E/\F_p$ have group order $h n$ ($n$ odd prime, cofactor $h \ge 1$) and an efficiently computable rank-$2$ endomorphism $\psi(P) = [\lambda]P$ on $G$. The \GLV\ kernel lattice $\mathcal{L}_{\GLV} = \{(a,b) \in \Z^2 : a + b\lambda \equiv 0 \pmod n\}$ admits a Gauss-reduced basis $\mathbf{v}_1 = (a_1, b_1), \mathbf{v}_2 = (a_2, b_2)$ with $\det(\mathbf{v}_1, \mathbf{v}_2) = a_1 b_2 - a_2 b_1 = n$ and $\|\mathbf{v}_j\|_2 = O(\sqrt{n})$, decomposing $k \equiv k_1 + k_2 \lambda \pmod n$ into balanced half-width limbs $|k_1|, |k_2| \le \sqrt{n}/2$~\cite{glv2001}. On ordinary $j=0$ curves ($\lambda^2 + \lambda + 1 \equiv 0 \pmod n$, Eisenstein ring $\Z[\zeta_3]$), choosing the canonical sector $a_1 > 0$, $b_1 < 0$, $|b_1| \ge a_1$, and $\mathbf{v}_2 = (a_1 - b_1, a_1)$ embeds $\mathbf{v}_1 \mapsto a_1 + b_1 \bar{\zeta}_3 = \sqrt{n}\,e^{i\theta_{\mathrm{dom}}}$ with intrinsic CM angle $\theta_{\mathrm{dom}} \in [30^\circ, 60^\circ)$. Its primary frequency ratio is $\rho_1(\theta_{\mathrm{dom}}) := |b_1|/a_1 = 2 / (\sqrt{3}\cot\theta_{\mathrm{dom}} - 1)$.
+
+Define the primitive dual multipliers $w_1 \equiv -b_1 \pmod n$ and $w_2 \equiv -b_2 \pmod n$. Using $-b_j \lambda \equiv a_j \pmod n$, any integer linear combination $w_{\mu_1,\mu_2} \equiv \mu_1 w_1 + \mu_2 w_2 \pmod n$ satisfies
+\begin{equation}
+\label{eq:dual_freq}
+\frac{w_{\mu_1,\mu_2} k}{n} \;\equiv\; f_1 \frac{k_1}{\sqrt{n}} + f_2 \frac{k_2}{\sqrt{n}} \pmod 1,
+\quad
+\begin{pmatrix} f_1 \\ f_2 \end{pmatrix} = F_2 \begin{pmatrix} \mu_1 \\ \mu_2 \end{pmatrix},
+\quad
+F_2 := \frac{1}{\sqrt{n}} \begin{pmatrix} -b_1 & -b_2 \\ a_1 & a_2 \end{pmatrix},
+\end{equation}
+with exact unit determinant $\det F_2 = (a_1 b_2 - a_2 b_1)/n = 1$. Under any linear limb-bias model $(k_1/\sqrt{n}, k_2/\sqrt{n})^T = D_{\mathrm{limb}} \boldsymbol{\xi}$ where $\boldsymbol{\xi} \sim \mathrm{Unif}[-1/2,1/2]^2$ has independent unit-width uniform coordinates with $\mathrm{Cov}(\boldsymbol{\xi}) = \frac{1}{12}I_2$ and total \twoD\ entropy loss $\etot := -\log_2|\det D_{\mathrm{limb}}|$, the unwrapped fractional residual $(w_{\mu_1,\mu_2} k)/n \bmod 1$ has standard deviation $\sigma_{\mathrm{eff}} = \frac{1}{\sqrt{12}}\|D_{\mathrm{limb}}^T F_2 (\mu_1,\mu_2)^T\|_2$ (exact without modular wrap-around whenever $\|D_{\mathrm{limb}}^T F_2 (\mu_1,\mu_2)^T\|_1 \le 1$, e.g., $\eeff \ge 0.5\mathrm{b}$), corresponding to effective \oneD\ bias
+\begin{equation}
+\label{eq:eeff_def}
+\eeff(w_{\mu_1,\mu_2}) \;:=\; -\log_2 \bigl\| D_{\mathrm{limb}}^T F_2 (\mu_1,\mu_2)^T \bigr\|_2.
+\end{equation}
+While the unrotated channels $w_1, w_2$ hit a hard ceiling $-\log_2(|a_1|/\sqrt{n})$ on one-sided leaks whenever $\theta_{\mathrm{dom}} < 60^\circ$ (e.g., $0.7925\mathrm{b}$ at $\theta_{\mathrm{dom}} = 30^\circ$ and $2.399\mathrm{b}$ on \curve{secp256k1}), \twoD\ Minkowski reduction removes this ceiling universally:
+
+\begin{proposition}[Universal \twoD\ Minkowski Diophantine and $2$-Adic Congruence-Sublattice Bound]
+\label{prop:minkowski2d}
+Let $E/\F_p$ be any elliptic curve of order $h n$ ($n$ odd prime) carrying a rank-$2$ endomorphism $\psi(P)=[\lambda]P$ with reduced \GLV\ basis $\det(\mathbf{v}_1,\mathbf{v}_2)=n$ and dual frequency matrix $F_2$ ($\det F_2 = 1$).
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Archimedean Diophantine reduction:} For any linear limb scaling $D_{\mathrm{limb}} \in \mathrm{GL}_2(\R)$ with $|\det D_{\mathrm{limb}}| = 2^{-\etot}$ (including one-sided MSB bias $D_{\mathrm{limb}} = \mathrm{diag}(2^{-e}, 1)$), \twoD\ Gauss--Lagrange reduction on $D_{\mathrm{limb}}^T F_2 \Z^2$ outputs $(\mu_1,\mu_2) \in \Z^2 \setminus \{(0,0)\}$ achieving
+\[
+\eeff(w_{\mu_1,\mu_2}) \;\ge\; \frac{\etot}{2} - \frac{1}{2}\log_2\frac{2}{\sqrt{3}} \;=\; \frac{\etot}{2} - 0.1038\textnormal{ bits}.
+\]
+\item \textbf{$2$-adic congruence-sublattice reduction:} Suppose $2^e \mid k_1$ ($k_1 = 2^e k_1'$) while $k_2$ is unconstrained. Define $\mathcal{L}_{2^e} := \{(\mu_1,\mu_2) \in \Z^2 : \mu_1 a_1 + \mu_2 a_2 \equiv 0 \pmod{2^e}\}$. Because $a_1 b_2 - a_2 b_1 = n$ is odd, $\gcd(a_1, a_2, 2) = 1$, so $[\Z^2 : \mathcal{L}_{2^e}] = 2^e$. For every $(\mu_1,\mu_2) \in \mathcal{L}_{2^e}$, the multiplier $w^{(e)}_{\mu_1,\mu_2} \equiv 2^{-e}(\mu_1 w_1 + \mu_2 w_2) \pmod n$ satisfies the exact integer-division identity
+\[
+w^{(e)}_{\mu_1,\mu_2} k \;\equiv\; (-\mu_1 b_1 - \mu_2 b_2) k_1' + \Bigl(\frac{\mu_1 a_1 + \mu_2 a_2}{2^e}\Bigr) k_2 \pmod n
+\]
+with zero modular wrap-around on $k_2$. Applying \twoD\ Gauss reduction on $2^{-e} F_2 \mathcal{L}_{2^e}$ (of covolume $2^{-2e}\det F_2\cdot[\Z^2 : \mathcal{L}_{2^e}] = 2^{-e}$) guarantees $\eeff(w^{(e)}_{\mu_1,\mu_2}) \ge e/2 - 0.1038\textnormal{ bits}$ (and identically on $2^e \mid k_2$ via $\mu_1 b_1 + \mu_2 b_2 \equiv 0 \pmod{2^e}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Hermite's theorem in dimension~$2$~\cite{cassels1997,nguyenstehle2009}, every rank-$2$ lattice $\Lambda \subset \R^2$ satisfies $\lambda_1(\Lambda)^2 \le \gamma_2 \det \Lambda$ with $\gamma_2 = 2/\sqrt{3}$, and \twoD\ Gauss reduction finds a shortest nonzero vector in polynomial time. In~(1), $\det(D_{\mathrm{limb}}^T F_2 \Z^2) = |\det D_{\mathrm{limb}}|\cdot |\det F_2| = 2^{-\etot}$, so $\lambda_1 \le (2/\sqrt{3})^{1/2} 2^{-\etot/2}$; substituting into \eqref{eq:eeff_def} yields~(1). In~(2), surjectivity of $(\mu_1,\mu_2) \mapsto \mu_1 a_1 + \mu_2 a_2 \pmod{2^e}$ follows from $\gcd(a_1, a_2, 2)=1$, giving $[\Z^2 : \mathcal{L}_{2^e}] = 2^e$. Writing $\mu_1 a_1 + \mu_2 a_2 = 2^e m_2$ ($m_2 \in \Z$) and $k_1 = 2^e k_1'$ clears $2^e$ identically modulo $n$; in normalized $(2^e k_1'/\sqrt{n},\, k_2/\sqrt{n})$ coordinates, the residual vector lies in $\Lambda^{(e)} = 2^{-e} F_2 \mathcal{L}_{2^e}$ of covolume $2^{-2e} \det F_2 \cdot [\Z^2 : \mathcal{L}_{2^e}] = 2^{-e}$, so Hermite's bound again yields $\lambda_1(\Lambda^{(e)})^2 \le (2/\sqrt{3}) 2^{-e}$.
+\end{proof}
+
+\begin{remark}[Anti-Phase Parity Under Noisy $2$-Adic LSB Channels]
+\label{rem:antiphase}
+For any $2$-adic lift $w_e \equiv 2^{-e} v \pmod n$, if an imperfect timing filter admits an outlier transcript $j$ whose target limb has exact valuation $v_2(k^{(j)}_a) = e - 1$ ($k^{(j)}_a = 2^{e-1}(2q + 1)$), then $2^{-e} k^{(j)}_a \equiv q + \frac{1}{2}$ shifts $(w_e k^{(j)})/n$ by $\frac{1}{2} \pmod 1$ (up to $O(n^{-1/2})$). In any linear combination $\sum_j c_j w_e k^{(j)}$, an odd coefficient $c_j$ multiplies the complex phasor $\exp(2\pi i c_j w_e k^{(j)} / n)$ by $(-1)^{c_j} = -1$, producing destructive anti-phase interference rather than benign zero-mean noise unless valuation-$(e-1)$ outliers are down-weighted or filtered.
+\end{remark}
+
+\subsection{Partial-Dual Lattice Sieving, Generalized-Birthday Trees, and Coset-Sharded FFT}
+\label{subsec:partial_dual}
+
+When per-limb bias drops below the pure-\LLL/\BKZ\ primal threshold ($\eeff \lesssim 4\mathrm{b}$), we apply partial-dual time-memory spectral estimation~\cite{aranha2014glv,bleichenbacher2000,matzov2022}. Targeting the scaled $B$-bit key coordinate $z_{\mathrm{true}} := 2^B d / n \in [0, 2^B)$ (with $B$-bit prefix $\lfloor z_{\mathrm{true}} \rfloor$ and integer-grid rounding residual $\Delta z = \operatorname{round}(z_{\mathrm{true}}) - z_{\mathrm{true}}$, or $2^B (w d \bmod n)/n$ when reusing a $w=1$ sieve pool as in Corollary~\ref{cor:multispectrum}), one harvests short integer relation vectors $(\mathbf{c}, A) \in \Z^m \times \Z$ satisfying
+\begin{equation}
+\label{eq:pdual}
+\sum_{j=1}^m c_j (w t_j) \;\equiv\; A \pmod n,
+\qquad |A| < 2^{B - \kappa} \quad (\kappa \in \{1, 2\}).
+\end{equation}
+These relations are harvested either via supercritical \BKZ-80 + G6K~\cite{g6k2019} triple-sieving on random $m$-signature arms ($R$ arms) without imposing a zero-sum constraint $\sum_j c_j = 0$ (since random sign flips $\sigma_j \in \{\pm 1\}$ already symmetrize the nonce distribution), or at large $M$ via a zero-\BKZ, pairwise-seeded $L$-merge generalized-birthday Wagner collision tree~\cite{wagner2002} (a pair-windowed leaf stage followed by $L$ binary merges) of sparse weight $\|\mathbf{c}\|_0 = 2^{L+1}$ ($c_j \in \{\pm 1\}$; e.g., $L=6 \implies \|\mathbf{c}\|_0 = 128$).
+
+For each projectively deduplicated relation $(\mathbf{c}_r, A_r)$ ($r = 1,\dots,K$) with matched-filter weight $\omega_r \in \R$ ($\sum_r \omega_r^2 > 0$), the phase $\phi_r := \bigl(\sum_{j=1}^m c_{r,j} w u_j \bmod n\bigr)/n$ satisfies $\phi_r + (A_r / 2^B) z_{\mathrm{true}} \approx \sum_{j=1}^m c_{r,j} \sigma_j (w k_j)/n \pmod 1$. Accumulating $\omega_r e^{2\pi i \phi_r}$ by nonzero frequency index $A_r$ and evaluating a $2^B$-point Coset-Sharded Bailey \FFT\ yields the variance-normalized coherent real-part score
+\[
+Z_{\mathrm{re}}(z) \;:=\; \frac{\sqrt{2}}{\sqrt{\sum_{r=1}^K \omega_r^2}} \operatorname{Re}\!\Biggl( \sum_{r=1}^K \omega_r \exp\!\Bigl(2\pi i \bigl(\phi_r + \tfrac{A_r z}{2^B}\bigr)\Bigr) \Biggr),
+\qquad z \in \bigl\{0, \tfrac{1}{2}, 1, \dots, 2^B - \tfrac{1}{2}\bigr\}.
+\]
+Under the clean uniform null hypothesis $H_0$ (with $\max_r \omega_r^2 / \sum_r \omega_r^2 \to 0$), $Z_{\mathrm{re}}(z) \xrightarrow{d} \mathcal{N}(0, 1)$ by the Lindeberg--Feller central limit theorem, so across $N_{\mathrm{grid}} \in \{2^B, 2^{B+1}\}$ bins (integer $1\times$ or half-bin $2\times$ grid) the Bonferroni union-bound family-wise error rate (FWER) at level $\alpha = 10^{-3}$ ($99.9\%$ confidence) sets the analytical critical threshold $\tcrit = \Phi^{-1}(1 - \alpha / N_{\mathrm{grid}}) = \sqrt{2}\,\operatorname{erfc}^{-1}(2\alpha / N_{\mathrm{grid}})$. Writing the normalized cardinal sine $\sinc(x) := \sin(\pi x)/(\pi x)$ ($\sinc(0)=1$), restricting $|A_r| < 2^{B-2}$ (\emph{quarter-bandwidth}, $\kappa = 2$) instead of $|A_r| < 2^{B-1}$ ($\kappa = 1$) bounds the worst-case integer-bin fractional offset $|\Delta z| \le 0.50$ scalloping loss on $Z_{\mathrm{re}}$ to $\sinc(|\Delta z|/2) \ge \sinc(1/4) = 0.9003$, retaining $\ge 90.03\%$ of theoretical SNR on a single $1\times$ integer \FFT\ versus $\sinc(1/2) = 0.6366$ at half-bandwidth. Finally, when $R$ sieve arms of size $m$ draw from a small fixed pool of $M$ signatures ($R m / M \gg 1$), finite-sample fluctuations in the empirical nonce standard deviation $\hat{\sigma}_M$ are raised to $\|\mathbf{c}\|_2^2$ across all arms simultaneously, inducing multiplicative log-normal $H_1$ SNR variance around the infinite-pool expectation $\mathrm{SNR}_{\mathrm{theo}}$ while leaving the $H_0$ null distribution invariant.
+
+\section{The ZK Curve 2-Adicity Dichotomy, Beyond-\texorpdfstring{$j=0$}{j=0} Bandersnatch, and the 17-Curve Atlas}
+\label{sec:zk_atlas}
+
+Proposition~\ref{prop:minkowski2d} guarantees $\eeff \ge e/2 - 0.1038\mathrm{b}$ for any one-sided $e$-bit MSB or LSB leak on any rank-$2$ \GLV\ curve. Across deployed ZK and pairing curves, however, two algebraic phenomena dramatically exceed this $e/2$ bound.
+
+First, on the $30^\circ$ Pasta $2$-cycle curves \curve{Pallas} and \curve{Vesta}~\cite{pastacurves} ($p_{\mathrm{Pallas}}=n_{\mathrm{Vesta}}$, $n_{\mathrm{Pallas}}=p_{\mathrm{Vesta}}$, $\beta_{\mathrm{Pallas}}=\lambda_{\mathrm{Vesta}}$), the reduced \GLV\ norms $a_1/\sqrt{n} \approx 1/\sqrt{3}$ and $a_2/\sqrt{n} \approx 2/\sqrt{3}$ satisfy $|-2a_1+a_2|/\sqrt{n} = 5.094\times 10^{-13}$ ($\approx 41$ bits of continued-fraction cancellation) with $|2b_1-b_2|/\sqrt{n} \approx \sqrt{3}$. Consequently, the integer combination $(\mu_1,\mu_2) = (-2, +1)$ decouples $k_2$ up to $\sim 41\mathrm{b}$, yielding $\eeff = e_1 - \log_2\sqrt{3} + O(2^{2e_1-82}) \approx e_1 - 0.7925\mathrm{b}$ ($9.208\mathrm{b}$ on $10\mathrm{b}+0\mathrm{b}$ MSB, jumping $+8.415\mathrm{b}$ above unrotated $w_1$'s $0.793\mathrm{b}$ ceiling).
+
+Second, high scalar-field $2$-adicity $2^s \mid (n-1)$ alone does \emph{not} guarantee slope-$1.0$ $2$-adic LSB amplification: \curve{BN254} has $v_2(n-1)=28$ yet escapes with $v_2(a_1,b_1,a_2,b_2)=(0,3,0,0)$. The exact classification across deployed ZK curves is governed by the following dichotomy:
+
+\begin{theorem}[ZK Curve $2$-Adicity Dichotomy]
+\label{thm:zk_dichotomy}
+Let $E/\F_p$ be an ordinary $j=0$ curve of full group order $\#E(\F_p) = h n$ with odd prime subgroup order $n$, cofactor $h\ge 1$, and canonical reduced Eisenstein \GLV\ basis $\mathbf{v}_1=(a_1,b_1), \mathbf{v}_2=(a_2,b_2)$. Whenever $2^s$ divides an entry of $(a_1,b_1,a_2,b_2)$, the congruence sublattice $\mathcal{L}_{2^e}$ contains a primitive vector $(1,0)$ or $(0,1)$ on the aligned limb (and $(1,\pm 1)$ on the opposite limb via $a_2 = a_1 - b_1, b_2 = a_1$) for every $e\le s$, doubling Proposition~\ref{prop:minkowski2d}'s $e/2$ slope to \textbf{slope-$1.0$ super-amplification} ($\eeff = e + O(1)$) up to $e=s$: specifically $\eeff = e + \frac{1}{2}\log_2(3/2) = e + 0.2925\mathrm{b}$ and $\eeff = e - \frac{1}{2}\log_2(5/3) = e - 0.3685\mathrm{b}$ on $30^\circ$ curves, and $\eeff = e$ and $\eeff = e - \frac{1}{2}\log_2 2 = e - 0.5000\mathrm{b}$ on $60^\circ$ BLS curves. This occurs via three deployed mechanisms, while non-cycle BN curves escape:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{NTT-friendly prime-order ($h=1$) $j=0$ curve cycles ($2^s\mid\gcd(p-1,n-1)$, $s\ge 1$).}
+Whenever $h=1$ and $s = \min(v_2(p-1), v_2(n-1)) \ge 1$, the Frobenius trace $t_F = p+1-n$ satisfies $t_F \equiv 1\pmod{2^s}$, and exact $2$-adic parity cancellation in $4p = t_F^2 + 3y^2$ and $4n = (2-t_F)^2 + 3y^2$ forces $(2-t_F)\mp y \equiv 0\pmod{2^{s+1}}$ for one sign of $y$, so $2^s$ divides an entry of $(a_1,b_1,a_2,b_2)$ universally for both equal and unequal valuations ($h>1$ additionally requires $h\equiv 1\pmod{2^s}$). This traps \curve{Pallas} and \curve{Vesta} ($h=1, s=32$: $v_2=(32,0,0,32)$ and $(0,32,0,0)$, giving $e+0.2925\mathrm{b}$ and $e-0.3685\mathrm{b}$ up to $32.292\mathrm{b}$).
+\item \textbf{BLS cyclotomic families ($n = z^4 - z^2 + 1$, cofactor $h=(z-1)^2/3$).}
+Because $1^2 + (z^2-1) + (z^2-1)^2 = z^4 - z^2 + 1 = n$, the canonical reduced \GLV\ basis is fixed directly to $\mathbf{v}_1=(1, -(z^2-1)), \mathbf{v}_2=(z^2, 1)$ independently of the large $G_1$ cofactor $h=(z-1)^2/3$. Thus either even $z$ with $2^{s/2}\mid z$ forces $2^s\mid z^2$ into the basis (as on \curve{BLS12-381}, where $h\approx 2^{125.8}$, $v_2(z)=16 \implies v_2(a_2)=32$, giving $\eeff=e$ on $k_1$ and $e-0.5\mathrm{b}$ on $k_2$ up to $32.000\mathrm{b}$), or odd $z$ with $2^{s-1}\mid(z\pm 1)$ forces $2^s\mid(z^2-1)$ into the basis (as on \curve{BLS12-377}~\cite{zexe2020}, where $h\approx 2^{124.5}$, $z=\texttt{0x8508c00000000001}$, $v_2(z-1)=46 \implies v_2(z^2-1)=47$, giving $v_2(a_1,b_1,a_2,b_2)=\mathbf{(0,47,0,0)}$ and \textbf{$47$ full bits} of slope-$1.0$ super-amplification).
+\item \textbf{BLS base-field outer pairing chains (\curve{BW6-761}~\cite{bw6761}, $n_{\mathrm{BW6}}=p_{\mathrm{BLS377}}$, $h_{\mathrm{BW6}}\approx 2^{383.4}$, $v_2(p_{\mathrm{BW6}}-1)=1$).}
+Although \curve{BW6-761} has a $384$-bit cofactor and $v_2(p_{\mathrm{BW6}}-1)=1$ (violating both hypotheses of Case~(1)), its $377$-bit prime subgroup order $n_{\mathrm{BW6}} = p_{\mathrm{BLS377}}$ inherits \curve{BLS12-377}'s base-field CM norm identity
+\[
+4\,n_{\mathrm{BW6}} \;=\; 4\,p_{\mathrm{BLS377}} \;=\; (z+1)^2 + 3\Bigl(\frac{(z-1)(2z^2-1)}{3}\Bigr)^2,
+\]
+with $z=\texttt{0x8508c00000000001}$ and $v_2(z-1)=46$. This forces the canonical reduced Eisenstein \GLV\ basis to have $a_2 = (z-1)(2z^2-1)/3$, giving $\theta_{\mathrm{dom}}=\mathbf{30.00^\circ}$ ($|-2a_1+a_2|/\sqrt{n_{\mathrm{BW6}}} = (z+1)/\sqrt{p_{\mathrm{BLS377}}} = 1.885\times 10^{-38}$) \emph{and} $v_2(a_1,b_1,a_2,b_2)=\mathbf{(0,0,46,0)}$ ($46$ full bits of slope-$1.0$ $2$-adic super-amplification).
+\item \textbf{Non-cycle Barreto--Naehrig escape (\curve{BN254}, $h=1$).}
+For \curve{BN254} ($n=36u^4+36u^3+18u^2+6u+1$ with $u=\texttt{0x44e992b44a6909f1}\equiv 1\pmod 8$), $v_2(n-1)=28$ yet $v_2(p-1)=1$, placing the $2$-adic divisibility of $n-1$ inside the norm-$1$ torus of $(\Z_2[\zeta_3])^\times$ with $a_1=2u+1$ and $b_1=-6u^2-2u$, so $v_2(a_1,b_1,a_2,b_2)=(0,3,0,0)$ escapes slope-$1.0$ collapse and tracks Proposition~\ref{prop:minkowski2d}'s $e/2-0.1038\mathrm{b}$ floor ($k_2$ $32\mathrm{b}$ reaches $15.944\mathrm{b}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\mathbf{v}_1=(a_1,b_1), \mathbf{v}_2=(a_2,b_2)$ be the canonical reduced Eisenstein \GLV\ basis with $a_j + b_j\lambda \equiv 0\pmod n$ and $\det(\mathbf{v}_1,\mathbf{v}_2)=n$.
+(1)~Let $h=1$ ($t_F = p + 1 - n$) and $s = \min(v_2(p-1), v_2(n-1)) \ge 1$. For $s=1$, $4n = (2-t_F)^2 + 3y^2$ has $2-t_F$ and $y$ both odd, so one of $\frac{(2-t_F)\mp y}{2}$ is even ($2^1$ divides a basis entry). For $s\ge 2$, write $t_F - 1 = (p-1) - (n-1) = 2^s u$ and note $4(p-1)\equiv 0\pmod{2^{s+2}}$. If $u$ is even (including $v_2(p-1)=v_2(n-1)=s$), then $t_F^2 - 1 = (t_F-1)(t_F+1)\equiv 0\pmod{2^{s+2}}$, so $3(y^2-1) = 4(p-1)-(t_F^2-1)\equiv 0\pmod{2^{s+2}}$ forces $1\mp y \equiv 0\pmod{2^{s+1}}$ for one sign; if $u$ is odd ($v_2(p-1)\neq v_2(n-1)$), then $v_2(t_F^2-1) = s+1 < s+2 \le v_2(4(p-1))$, so $v_2(3(y^2-1)) = s+1$ forces $v_2(1\mp y) = s$ for one sign, and adding the two odd multiples $1-t_F$ and $1\mp y$ of $2^s$ again yields $(2-t_F)\mp y \equiv 0\pmod{2^{s+1}}$. Passing to $4n = (2-t_F)^2 + 3y^2$ therefore makes the reduced Eisenstein entry $\frac{(2-t_F)\mp y}{2}$ (or its $\Z[\zeta_3]^\times$ associate) divisible by $2^s$ in all cases (for $h>1$, $t_F = p+1-hn$ requires $h\equiv 1\pmod{2^s}$ in $4hn = (2-t_F)^2 + 3y^2$). At $\theta_{\mathrm{dom}}=30^\circ$, $|a_1|/\sqrt{n} \approx |b_1|/\sqrt{n} \approx |b_2|/\sqrt{n} \approx 1/\sqrt{3}$ and $|a_2|/\sqrt{n} \approx 2/\sqrt{3}$; clearing $2^e$ ($e\le s$) via $(1,0)$ when $2^s \mid a_1$ (\curve{Pallas} $k_1$) or $2^s \mid b_1$ (\curve{Vesta} $k_2$) yields norm $\approx 2^{-e}\sqrt{1/3 + 1/3} = 2^{-e}\sqrt{2/3}$, i.e., $\eeff = e + \frac{1}{2}\log_2(3/2) = e + 0.2925\mathrm{b}$, while clearing via $(0,1)$ when $2^s \mid a_2$ (\curve{BW6-761} $k_1$) or $(1,-1)$ via $a_1 - a_2 = b_1$ when $2^s \mid b_1$ (\curve{Vesta} $k_1$) yields norm $\approx 2^{-e}\sqrt{1/3 + 4/3} = 2^{-e}\sqrt{5/3}$, i.e., $\eeff = e - \frac{1}{2}\log_2(5/3) = e - 0.3685\mathrm{b}$. At $\theta_{\mathrm{dom}}=60^\circ$, $|b_1|/\sqrt{n} \approx |a_2|/\sqrt{n} \approx 1$ and $a_1/\sqrt{n}, b_2/\sqrt{n} = O(n^{-1/2})$, giving norm $2^{-e}$ ($\eeff = e$) on the aligned limb and $2^{-e}\sqrt{2}$ ($\eeff = e - 0.5\mathrm{b}$) via $(1,\pm 1)$ on the opposite limb.
+
+(2)~For any BLS family with $n = z^4 - z^2 + 1$, the exact polynomial identity $1^2 + (z^2-1) + (z^2-1)^2 = z^4 - z^2 + 1 = n$ fixes the canonical reduced \GLV\ basis directly to $\mathbf{v}_1 = (1,\, -(z^2-1))$ and $\mathbf{v}_2 = (z^2,\, 1)$ independently of $h=(z-1)^2/3$; hence $2^{s/2}\mid z \implies 2^s\mid z^2$ (\curve{BLS12-381}: $v_2=(0,0,32,0)$) and $2^{s-1}\mid (z\pm 1)\implies 2^s\mid(z^2-1)$ (\curve{BLS12-377}: $v_2=(0,47,0,0)$).
+
+(3)~For \curve{BW6-761}, direct evaluation gives $v_2(p_{\mathrm{BW6}}-1)=1$ and $h_{\mathrm{BW6}} = \#E(\F_{p_{\mathrm{BW6}}})/n_{\mathrm{BW6}} \approx 2^{383.44}$, ruling out Case~(1). By construction of the outer pairing chain~\cite{bw6761}, $n_{\mathrm{BW6}} = p_{\mathrm{BLS377}} = (z-1)^2(z^4-z^2+1)/3 + z$ with $z=\texttt{0x8508c00000000001}$ ($z\equiv 1\pmod 3$, $v_2(z-1)=46$). Setting $t_{\mathrm{BLS}} = z+1 > 0$ and $y_{\mathrm{BLS}} = (z-1)(2z^2-1)/3 > 0$, polynomial expansion gives
+\begin{align*}
+t_{\mathrm{BLS}}^2 + 3y_{\mathrm{BLS}}^2
+&\;=\; (z+1)^2 + \frac{(z-1)^2(4z^4-4z^2+1)}{3} \\
+&\;=\; 4\Bigl(\frac{(z-1)^2(z^4-z^2+1)}{3} + z\Bigr)
+\;=\; 4\,p_{\mathrm{BLS377}} \;=\; 4\,n_{\mathrm{BW6}}.
+\end{align*}
+Since $v_2(z-1)=46$ and $2z^2-1$ is odd, $v_2(y_{\mathrm{BLS}})=46$ while $t_{\mathrm{BLS}} = (z-1)+2$ has $v_2(t_{\mathrm{BLS}})=1$. Defining $a_1 = (y_{\mathrm{BLS}}-t_{\mathrm{BLS}})/2 > 0$, $b_1 = -(y_{\mathrm{BLS}}+t_{\mathrm{BLS}})/2 < 0$, $a_2 = a_1 - b_1 = y_{\mathrm{BLS}}$, and $b_2 = a_1$ yields the canonical reduced Eisenstein \GLV\ basis with determinant $(t_{\mathrm{BLS}}^2 + 3y_{\mathrm{BLS}}^2)/4 = n_{\mathrm{BW6}}$ and exact valuations $v_2(a_1,b_1,a_2,b_2)=(0,0,46,0)$ (as $y_{\mathrm{BLS}}/2$ is even and $t_{\mathrm{BLS}}/2$ is odd). Furthermore, $-2a_1 + a_2 = t_{\mathrm{BLS}} = z+1$, so $|-2a_1+a_2|/\sqrt{n_{\mathrm{BW6}}} = (z+1)/\sqrt{p_{\mathrm{BLS377}}} = 1.885\times 10^{-38}$, fixing $\theta_{\mathrm{dom}} = 30.00^\circ$ and $\eeff = e - 0.3685\mathrm{b}$ ($7.632\mathrm{b}$ at $e=8$).
+
+(4)~For \curve{BN254} ($u=\texttt{0x44e992b44a6909f1}\equiv 1\pmod 8$), $a_1=2u+1$ is odd and $b_1=-2u(3u+1)$ has $v_2(b_1)=1+v_2(3u+1)=3$ while $a_2,b_2$ are odd, so $\mathcal{L}_{2^e}$ has generic covolume $2^{-e}$ and $\eeff \approx e/2 - 0.1038\mathrm{b}$ for $e > 3$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Deployed $7$-curve $j=0$ Minkowski-\twoD\ and $2$-adic unification atlas (\curve{secp256k1} included as reference baseline). Writing $n = 2^{L_n} \pm \Delta_n$ with nearest power-of-two exponent $L_n := \operatorname{round}(\log_2 n)$, PM-win denotes the zero-loss upper pseudo-Mersenne dyadic window $L_n-\log_2\Delta_n$.}
+\label{tab:atlas}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrccrrrrrr}
+\toprule
+& & & & & \multicolumn{3}{c}{$k_1$ $2$-adic LSB $\eeff$} & \multicolumn{2}{c}{$k_2$ $2$-adic LSB $\eeff$} \\
+\cmidrule(lr){6-8}\cmidrule(l){9-10}
+Curve & $\theta_{\mathrm{dom}}$ & $v_2(a_1,b_1,a_2,b_2)$ & PM-win & $10\mathrm{b}{+}0\mathrm{b}$ old$\to$CF & $8\mathrm{b}$ & $16\mathrm{b}$ & $32\mathrm{b}$ & $16\mathrm{b}$ & $32\mathrm{b}$ \\
+\midrule
+\curve{Pallas}    & $30.00^\circ$ & $(32,0,0,32)$ & $128.9\mathrm{b}$ & $0.79\to\mathbf{9.21}\mathrm{b}$ & $\mathbf{8.292}$ & $\mathbf{16.292}$ & $\mathbf{32.292}$ & $\mathbf{15.632}$ & $\mathbf{31.632}$ \\
+\curve{Vesta}     & $30.00^\circ$ & $(0,32,0,0)$  & $128.9\mathrm{b}$ & $0.79\to\mathbf{9.21}\mathrm{b}$ & $\mathbf{7.632}$ & $\mathbf{15.632}$ & $\mathbf{31.632}$ & $\mathbf{16.292}$ & $\mathbf{32.292}$ \\
+\curve{secp192k1} & $37.51^\circ$ & $(0,2,0,0)$   & $95.1\mathrm{b}$  & $1.18\to\mathbf{5.52}\mathrm{b}$ & $4.537$          & $8.044$           & $\mathbf{19.508}$ & $8.020$           & $\mathbf{18.871}$ \\
+\curve{secp224k1} & $38.66^\circ$ & $(0,0,1,0)$   & $111.1\mathrm{b}$ & $1.25\to\mathbf{5.77}\mathrm{b}$ & $4.085$          & $8.214$           & $16.006$          & $8.181$           & $16.672$ \\
+\curve{secp256k1} & $50.55^\circ$ & $(0,0,3,0)$   & $127.7\mathrm{b}$ & $2.40\to\mathbf{5.26}\mathrm{b}$ & $4.110$          & $8.292$           & $16.138$          & $8.255$           & $16.311$ \\
+\curve{BN254}     & $60.00^\circ$ & $(0,3,0,0)$   & $2.0\mathrm{b}$   & $10.00\to 10.00\mathrm{b}$       & $3.951$          & $9.419$           & $16.120$          & $8.808$           & $15.944$ \\
+\curve{BLS12-381} & $60.00^\circ$ & $(0,0,32,0)$  & $3.4\mathrm{b}$   & $10.00\to 10.00\mathrm{b}$       & $\mathbf{8.000}$ & $\mathbf{16.000}$ & $\mathbf{32.000}$ & $\mathbf{15.500}$ & $\mathbf{31.500}$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Dropping both $j=0$ and cofactor $h=1$ brings SNARK-friendly Twisted Edwards curves---\curve{Bandersnatch}~\cite{ringvrf2023,bandersnatch2021} and cofactor-$4/8$ Edwards/Ristretto/Decaf ecosystems---into the identical framework (summarized across $17$ deployed curves in Table~\ref{tab:curve_atlas}):
+
+\begin{corollary}[Beyond-$j=0$ \curve{Bandersnatch} ($D=-8, \cl(-8)=1$, Cofactor $h=4$) and Scalar-Clamping Hazard]
+\label{cor:bandersnatch}
+\leavevmode\nopagebreak
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,beginpenalty=10000]
+\item \textbf{Twisted Edwards \curve{Bandersnatch} ($j=8000$, $\Z[\sqrt{-2}]$, $\cl(-8)=1$, cofactor $h=4$, $253$-bit order $n_{\mathrm{Band}}$).}
+Exact Gauss reduction on $\mathcal{L}_{\GLV}$ ($\psi^2+2=0$) yields $\mathbf{v}_1 = (a_1, b_1)$ ($a_1, b_1 > 0$, orienting $\psi$) and $\mathbf{v}_2 = (a_2, b_2) = (-2b_1, a_1)$ with $a_1^2 + 2b_1^2 = n_{\mathrm{Band}}$ and $v_2(a_1,b_1,a_2,b_2)=\mathbf{(0,2,3,0)}$. In the canonical primitive dual basis $(w_1, w_2) = (-b_1, -a_1)\bmod n_{\mathrm{Band}}$, unrotated $w_1/w_2$ hits a hard $k_1$-only MSB ceiling of $2.414\mathrm{b}$ under equal $\sqrt{n_{\mathrm{Band}}}/2$ limb bounds, whereas Proposition~\ref{prop:minkowski2d}(1) lifts one-sided $k_1$-only MSB to $4.144\mathrm{b}$ at $8\mathrm{b}+0\mathrm{b}$ via $(+1,+5)$, $4.966\mathrm{b}$ at $10\mathrm{b}+0\mathrm{b}$ via $(+4,+21)$, and $8.025\mathrm{b}$ at $16\mathrm{b}+0\mathrm{b}$ via $(+46,+243)$. Meanwhile, $v_2(a_2)=3$ yields $2.987$--$4.686\mathrm{b}$ across pure $3$--$5\mathrm{b}$ $k_1$ LSB leakage via $-2^{-3}w_2\bmod n_{\mathrm{Band}}$.
+\item \textbf{Cofactor-clamping nonce bug across \curve{Ed25519}, \curve{Jubjub}, \curve{BabyJubjub}, \curve{edwards-bls12-377}, and prime-order quotients (\curve{Banderwagon}, \curve{decaf377}, \curve{Ristretto255}).}
+Because cofactor clearing $[h](\cdot)=\mathcal{O}$ ($h\in\{4,8\}$) and quotient-group encodings preserve the prime-order Schnorr congruence $s_i\equiv k_i+c_{\mathrm{FS},i}d\pmod n$, mistakenly clearing low bits ({\upshape\ttfamily k \&=\ \textasciitilde(h-1)}) on $k_i\in[0,n)$ injects a full $\log_2 h \in \{2,3\}\mathrm{b}$ $2$-adic LSB leak exposed by $h^{-1}\bmod n$, while literal $255$-bit RFC~8032~\cite{rfc8032} clamping ({\upshape\ttfamily k \&=\ \textasciitilde 7; k |=\ 1{<}{<}254}, $k_i = 2^{254}+8k_i'$ with $k_i'\in[0,2^{251})$) passed directly into $[k_i]P$ on single-nonce randomized Schnorr, RedDSA, VRF, or DLEQ scalars (or on a combined \curve{FROST}~\cite{rfc9591} scalar $k_{i,j}$, whereas independent $2$-nonce \curve{FROST}/MuSig2 binding $d_{i,j}+\rho_{i,j}e_{i,j}\bmod n$ preserves entropy against small independent leaks) satisfies $8^{-1}(k_i - 2^{254})\equiv k_i'\pmod n$, leaking $\log_2(n/2^{251}) = 0.86$--$1.86\mathrm{b}$ when $n > 2^{251}$ (\curve{Jubjub}, \curve{Ed25519}, \curve{Bandersnatch}) and inducing partial wrap-around bias ($2^{251}\in(n,2n)$) on $251$-bit \curve{decaf377} and \curve{BabyJubjub}, regardless of point-level quotient abstraction.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1)~The quadratic order $\Z[\sqrt{-2}]$ of discriminant $D=-8$ has class number $\cl(-8)=1$, so the prime-order \GLV\ ideal is principal: $(a_1 + b_1\sqrt{-2})\Z[\sqrt{-2}]$ with $a_1^2 + 2b_1^2 = n_{\mathrm{Band}}$ and $\mathbf{v}_2 = \sqrt{-2}\,\mathbf{v}_1 = (-2b_1, a_1)$, giving $\det(\mathbf{v}_1, \mathbf{v}_2) = a_1^2 + 2b_1^2 = n_{\mathrm{Band}}$. Since $v_2(b_1)=2$, $a_2 = -2b_1$ has $v_2(a_2) = 3$ while $a_1 = b_2$ is odd. Because $\det F_2 = (a_1 b_2 - a_2 b_1)/n_{\mathrm{Band}} = 1$, Proposition~\ref{prop:minkowski2d} applies verbatim in $(w_1, w_2) = (-b_1, -a_1)\bmod n_{\mathrm{Band}}$.
+(2)~In any prime-order-$n$ subgroup or cofactor-quotient group (\curve{Banderwagon}, \curve{decaf377}, \curve{Ristretto255}), scalar multiplication acts modulo $n$. If $h\mid k_i$ with $k_i \in [0, n)$, $(h^{-1}\bmod n)k_i = k_i/h \in [0, n/h)$ isolates $\log_2 h \in \{2.00, 3.00\}\mathrm{b}$; if $k_i = 2^{254} + 8k_i'$ with $0\le k_i' < 2^{251}$, subtracting $2^{254}\bmod n$ and multiplying by $8^{-1}\bmod n$ maps the residual to $k_i'\bmod n$, giving fractional width $2^{251}/n$ when $n > 2^{251}$ ($\eeff = \log_2(n/2^{251}) = 1.00\mathrm{b}$ on \curve{Ed25519}, $1.86\mathrm{b}$ on \curve{Bandersnatch}, and $0.86\mathrm{b}$ on \curve{Jubjub}) and $2\times$ wrap-around density on $[0, 2^{251}-n)$ when $n < 2^{251}$ (\curve{decaf377}: $\log_2 n = 250.22$; \curve{BabyJubjub}: $\log_2 n = 250.60$).
+\end{proof}
+
+\begin{table}[htbp]
+\caption{Cross-ecosystem $17$-curve Web3, pairing, ZK, and passkey vulnerability atlas uniting Theorem~\ref{thm:zk_dichotomy}, Corollary~\ref{cor:bandersnatch}, and Theorem~\ref{thm:solinas} (all invariants verified in exact integer arithmetic).}
+\label{tab:curve_atlas}
+{\centering\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrllcl}
+\toprule
+Curve (primary Web3 deployment) & Bits ($h$) & Endomorphism / $\theta_{\mathrm{dom}}$ & $v_2(n{-}1)$ & $v_2(a_1,b_1,a_2,b_2)$ & Interior zero window \\
+\midrule
+\textbf{\curve{BLS12-377}} (Aleo / Linea / Plumo)      & $253$ ($\approx 2^{125}$)   & $j=0$, $60.00^\circ$ (+\fourD\ $G_2$) & $47$   & $\mathbf{(0,47,0,0)}$ ($47\mathrm{b}$ sl.-$1$) & $2.6\mathrm{b}$ (\twoD\ Gauss) \\
+\textbf{\curve{BW6-761}} (Linea / Celo Plumo)          & $377$ ($\approx 2^{383.4}$) & $j=0$, $\mathbf{30.00^\circ}$ (CF)    & $46$   & $\mathbf{(0,0,46,0)}$ ($46\mathrm{b}$ sl.-$1$) & $2.6\mathrm{b}$ (\twoD\ Gauss) \\
+\textbf{\curve{BLS12-381}} (ETH / ICP / Drand / BBS+)  & $255$ ($\approx 2^{126}$)   & $j=0$, $60.00^\circ$ (+\fourD\ $G_2$) & $32$   & $\mathbf{(0,0,32,0)}$ ($32\mathrm{b}$ sl.-$1$) & $3.4\mathrm{b}$ (\twoD\ Gauss) \\
+\textbf{\curve{Pallas}/\curve{Vesta}} (Mina / Zcash)   & $255$ ($1$)                 & $j=0$, $\mathbf{30.00^\circ}$ (CF)    & $32$   & $\mathbf{(32,0,0,32)/(0,32,0,0)}$               & $\mathbf{128.9\mathrm{b}}$ PM \\
+\textbf{\curve{Bandersnatch}} (Polkadot JAM / VRF)     & $253$ ($4$)                 & $j=8000$, $\Z[\sqrt{-2}]$             & $5$    & $\mathbf{(0,2,3,0)}$ ($v_2=3$)                  & $3.4\mathrm{b}$ (\twoD\ Gauss) \\
+\curve{secq256k1} (Nova / CycleFold)                   & $256$ ($1$)                 & $j=0$, $50.55^\circ$                  & $1$    & $(1,0,0,1)$                                     & $\mathbf{224.0\mathrm{b}}$ PM \\
+\curve{BN254}/\curve{Grumpkin} (EVM / Aztec / AVS)     & $254$ ($1$)                 & $j=0$, $60.00^\circ$                  & $28/1$ & $(0,3,0,0)$ (esc.) / $(1,0,0,1)$                & $2.0\mathrm{b}$ (b18${=}6.26\mathrm{b}$) \\
+\curve{Jubjub} (Zcash Sapling / Namada MASP)           & $252$ ($8$)                 & Tw.\ Edwards (no \GLV)                & $1$    & ---                                             & $3.4\mathrm{b}$ (b18${=}5.16\mathrm{b}$) \\
+\curve{BabyJubjub} (World ID / Privado / Railgun)      & $251$ ($8$)                 & Tw.\ Edwards (no \GLV)                & $4$    & ---                                             & $2.0\mathrm{b}$ (b18${=}4.00\mathrm{b}$) \\
+\curve{decaf377}/\curve{ed-bls377} (Penumbra / Aleo)   & $251$ ($4$)                 & Quotient / Tw.\ Edwards               & $1$    & ---                                             & $2.6\mathrm{b}$ (b18${=}4.20\mathrm{b}$) \\
+\textbf{\curve{NIST P-256}} (EIP-7951 / Passkey WaaS)  & $256$ ($1$)                 & Weierstrass $a=-3$                    & $4$    & ---                                             & $\mathbf{128.0\mathrm{b}}$ \textbf{Solinas} ($32\mathrm{b}$) \\
+\textbf{\curve{NIST P-384/P-521}} (HSM / CNSA)         & $384/521$ ($1$)             & Weierstrass $a=-3$                    & $1/3$  & ---                                             & $\mathbf{194.2\mathrm{b}} / \mathbf{262.5\mathrm{b}}$ PM \\
+\textbf{\curve{Ed25519}/\curve{Ed448}} (L1 / FROST)    & $253/446$ ($8/4$)           & Tw.\ Edwards (no \GLV)                & $2/1$  & ---                                             & $\mathbf{127.6\mathrm{b}} / \mathbf{223.0\mathrm{b}}$ PM \\
+\bottomrule
+\end{tabular}}\par}
+\vspace{2pt}
+\begin{flushleft}
+\scriptsize Exact pairing $G_1$ cofactors: $h_{\mathrm{BLS12\text{-}377}}=(z_{377}-1)^2/3\approx 2^{124.53}$ ($125\mathrm{b}$), $h_{\mathrm{BLS12\text{-}381}}=(z_{381}-1)^2/3\approx 2^{125.84}$ ($126\mathrm{b}$), and $h_{\mathrm{BW6\text{-}761}}\approx 2^{383.44}$ ($384\mathrm{b}$, $v_2(p_{\mathrm{BW6}}-1)=1$). On \curve{NIST~P-256}, naive dyadic shifting covers only $32\mathrm{b}$ versus $128.0\mathrm{b}$ via Theorem~\ref{thm:solinas}.
+\end{flushleft}
+\end{table}
+
+\section{Solinas Interior-Zero Windows on NIST P-256 and Live On-Curve Recoveries}
+\label{sec:solinas}
+
+Although \curve{NIST~P-256} (\curve{secp256r1}) has no CM endomorphism ($a=-3$) and naive dyadic shifting $2^{256-j}\bmod n_{\mathrm{P256}}$ provides only a $32\mathrm{b}$ upper interior-zero window, its Solinas generalized-Mersenne field prime~\cite{solinas1999} $p_{\mathrm{P256}} = 2^{256} - 2^{224} + 2^{192} + 2^{96} - 1$ forces the group order $n_{\mathrm{P256}}$ (by Hasse's theorem $|p_{\mathrm{P256}}+1-n_{\mathrm{P256}}|\le 2\sqrt{p_{\mathrm{P256}}}$) to share the exact upper $128$-bit Solinas prefix $n_{\mathrm{P256}} = 2^{256}-2^{224}+2^{192}-\Delta_{\mathrm{P256}}$ ($\log_2|\Delta_{\mathrm{P256}}| = 126.068$), enabling simultaneous cancellation of both interior powers of two:
+
+\begin{theorem}[Solinas Interior-Zero-Window Super-Amplification on \curve{NIST~P-256}]
+\label{thm:solinas}
+Suppose a full-width \curve{NIST~P-256} nonce $k\in[0,n_{\mathrm{P256}})$ has an interior $e$-bit zero window at bit positions $[j-e, j-1]$ (where little-endian byte $b\in\{0,\dots,31\}$ spans bits $[8b, 8b+7]$, so $j = 8(b+1)$ when $e=8$), writing $k = r_{\mathrm{lo}} + 2^j q_{\mathrm{hi}}$ with $0\le r_{\mathrm{lo}} < 2^{j-e}$ and $0\le q_{\mathrm{hi}}\le\lfloor n_{\mathrm{P256}}/2^j\rfloor$. Center $k$ by $k_{\mathrm{cent}} = k - C_{\mathrm{mid}}$, where $C_{\mathrm{mid}} := 2^{j-e-1} + 2^j\lfloor n_{\mathrm{P256}}/2^{j+1}\rfloor$ keeps the upper-quotient midpoint an exact integer multiple of $2^j$. Multiplying $k_{\mathrm{cent}}$ by the piecewise Solinas polynomial
+\[
+w_j \;\equiv\;
+\begin{cases}
+-(2^{64}-2^{32}+1)\cdot 2^{192-j} \pmod{n_{\mathrm{P256}}}, & \lceil 126.1+e\rceil \le j \le 192\textnormal{ (bytes $16$--$23$ for $e=8$)},\\
+(2^{32}-1)\cdot 2^{224-j} \pmod{n_{\mathrm{P256}}}, & 192+e \le j \le 224\textnormal{ (bytes $24$--$27$ for $e=8$)},\\
+2^{256-j} \pmod{n_{\mathrm{P256}}}, & 224+e \le j \le 256\textnormal{ (bytes $28$--$31$ for $e=8$)}
+\end{cases}
+\]
+cancels $2^{256}-2^{224}+2^{192}\equiv \Delta_{\mathrm{P256}}$ ($<2^{126.1}$) across bytes~$16$--$23$ and the leading two terms across bytes~$24$--$27$, \textbf{restoring all $16$ byte-aligned windows across the $128$-bit upper half of \curve{NIST~P-256}} for $e=8$ to $7.50$--$8.000\mathrm{b}$ (with the exact $-0.50\mathrm{b}$ boundary transition at $j=192+e$ and $224+e$, and exact $8.0000\mathrm{b}$ and $16.0000\mathrm{b}$ on bytes~$18$--$23$), versus $32\mathrm{b}$ for naive dyadic shifting. On pseudo-Mersenne FIPS and Edwards curves ($n = 2^{L_n} \mp \Delta_n$, $L_n := \operatorname{round}(\log_2 n)$), $w_j = 2^{L_n-j}\bmod n$ similarly yields zero-loss upper windows of $194.2\mathrm{b}$ (\curve{P-384}), $262.5\mathrm{b}$ (\curve{P-521}), $127.6\mathrm{b}$ (\curve{Ed25519}), and $223.0\mathrm{b}$ (\curve{Ed448}); at all other bit offsets $j$ (including unaligned windows $j\in(192,192+e)\cup(224,224+e)$ straddling $32$-bit Solinas boundaries), \twoD\ Gauss reduction on $\Lambda_{j,e}$ ($\det=2^{-e}$) guarantees $\eeff\ge e/2-0.1038\mathrm{b}$, achieving $\mathbf{6.255\mathrm{b}}$ (byte~$18$, $8\mathrm{b}$) and $9.572\mathrm{b}$ (bytes~$18$--$19$, $16\mathrm{b}$) on \curve{BN254} ($\textnormal{PM-win}=2.0\mathrm{b}$) and $4.296\mathrm{b}$--$7.746\mathrm{b}$ ($8\mathrm{b}$, $5.156\mathrm{b}$ at byte~$18$) and $7.993\mathrm{b}$--$10.300\mathrm{b}$ ($16\mathrm{b}$, $8.450\mathrm{b}$ at bytes~$17$--$18$) across bytes~$16$--$23$ on \curve{Jubjub} ($\textnormal{PM-win}=3.4\mathrm{b}$).
+\end{theorem}
+
+\begin{proof}
+By Hasse's bound on $p_{\mathrm{P256}} = 2^{256}-2^{224}+2^{192}+2^{96}-1$, the prime order is $n_{\mathrm{P256}} = 2^{256} - 2^{224} + 2^{192} - \Delta_{\mathrm{P256}}$ with $\Delta_{\mathrm{P256}} = \texttt{0x4319055258e8617b0c46353d039cdaaf} < 2^{126.068}$. Writing $k - C_{\mathrm{mid}} = (r_{\mathrm{lo}} - 2^{j-e-1}) + 2^j(q_{\mathrm{hi}} - \lfloor n_{\mathrm{P256}}/2^{j+1}\rfloor)$ keeps $|q_{\mathrm{hi}} - \lfloor n_{\mathrm{P256}}/2^{j+1}\rfloor| \le \lceil\lfloor n_{\mathrm{P256}}/2^j\rfloor / 2\rceil$ without setting any bit inside $[j-e, j-1]$. For $\lceil 126.1+e\rceil \le j \le 192$, set $w_j \equiv -(2^{64} - 2^{32} + 1)\cdot 2^{192-j}\pmod{n_{\mathrm{P256}}}$, so
+\[
+w_j\cdot 2^j \;\equiv\; -(2^{256} - 2^{224} + 2^{192})
+\;\equiv\; -\Delta_{\mathrm{P256}} \pmod{n_{\mathrm{P256}}}.
+\]
+Hence the centered upper-chunk residual has normalized half-width $\le \frac{1}{2}\cdot 2^{126.068 - j} \le \frac{1}{2}\cdot 2^{-e}$ (strictly $\ll 2^{-e}$ for $j\ge 136, e=8$), leaving only the shifted lower chunk of normalized half-width $< \frac{1}{2}\cdot 2^{256-j}\cdot 2^{j-e}/n_{\mathrm{P256}} \approx \frac{1}{2}\cdot 2^{-e}$. For $192+e \le j \le 224$, $(2^{32}-1)\cdot 2^{224-j}\cdot 2^j \equiv -(2^{192}-\Delta_{\mathrm{P256}})\pmod{n_{\mathrm{P256}}}$, bounding the upper half-width by $\frac{1}{2}\cdot 2^{192-j} \le \frac{1}{2}\cdot 2^{-e}$ (matching $\frac{1}{2}\cdot 2^{-e}$ at $j=192+e$ for $\eeff = e - 0.50\mathrm{b}$, and $\eeff \to e$ for $j > 192+e$; analogously at $j=224+e$). The pseudo-Mersenne bound follows from $2^{L_n-j}\cdot 2^j \equiv \pm\Delta_n\pmod n$, and the universal fallback follows from Hermite's constant $\gamma_2 = 2/\sqrt{3}$ on $\Lambda_{j,e}$~\cite{cassels1997}.
+\end{proof}
+
+\subsection{Live On-Curve Private-Key Recoveries}
+\label{subsec:oncurve}
+
+Using exact affine/projective point arithmetic on short Weierstrass ($a=-3$ and $j=0$) and Twisted Edwards ($a_{\mathrm{ed}}=-5$) curves---generating genuine on-curve ECDSA/RedDSA/Schnorr signatures on fresh synthetic keys (with sampled on-curve equation and signature-verification checks)---pure arbitrary-precision GMP-\LLL~\cite{lll1982} on Kannan's primal embedding $\mathcal{B}_{\mathrm{HNP}}$ breaks all nine passing regimes in Table~\ref{tab:oncurve} (Figure~\ref{fig:zk_atlas}) in $0.237$--$1.983\,\mathrm{s}$ on a single CPU core. Across all nine targets, $100\%$ of unrotated legacy controls ($w=1$ or $w_1$) return \textsc{false} ($0/9$ false positives), and across all six deterministic-SHA-256-seeded targets paired with clean RFC~6979~\cite{rfc6979} / uniform controls (verified against their own clean keys $d_{\mathrm{clean}}$), $100\%$ return \textsc{false} ($0/6$ false positives; the three earlier baseline rows marked $^\star$ evaluated legacy controls only). While \curve{NIST~P-256}, \curve{Pallas} (\curve{RedPallas}), and \curve{Bandersnatch} run their exact deployed signature schemes (ECDSA, RedDSA, and Schnorr), the \curve{BLS12-381} $G_1$, \curve{Pallas}, \curve{BLS12-377}, and \curve{BW6-761} rows execute on-curve ECDSA as an algebraically equivalent linear-\HNP\ testbed. We also record a boundary negative result on \curve{Bandersnatch} $10\mathrm{b}$ $k_1$-LSB ($m=72, \dim=74, \eeff=5.837\mathrm{b}$): pure \LLL\ without \BKZ\ failed to recover the key in $0.921\,\mathrm{s}$ at error bound $n_{\mathrm{Band}}/2^{5.337}$ (clean control also \textsc{false}), marking the pure-\LLL\ dimension horizon near $\dim=74$ in contrast to the $12\mathrm{b}+0\mathrm{b}$ MSB Row-$57$ ($\dim - 1$) recovery at $\dim=58$.
+
+\begin{table}[htbp]
+\caption{Live on-curve full private-key recoveries via pure GMP-\LLL\ on local synthetic keys ($0$-indexed basis rows). Unrotated legacy controls ($w=1/w_1$) returned \textsc{false} across all $9$ targets ($0/9$ FP), and paired clean/RFC~6979 controls returned \textsc{false} across all $6$ tested targets ($0/6$ FP; rows marked $^\star$ ran legacy controls only). A tenth target, \curve{Bandersnatch} $10\mathrm{b}$ $k_1$-LSB ($m=72, \dim=74, \eeff=5.837\mathrm{b}$), exceeded pure-\LLL\ capacity without \BKZ\ ($0.921\,\mathrm{s}$).}
+\label{tab:oncurve}
+{\centering\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllrrrl}
+\toprule
+Curve (subgroup bits) & Scheme & Leak regime & Dual lift & $\eeff$ & $m$ & Time & Status ($0$-idx) \\
+\midrule
+\curve{NIST~P-256} ($a=-3$, $256\mathrm{b}$) & ECDSA & Byte~$18$ zero ($104\mathrm{b}$ below MSB) & Solinas $w_{152}$ & $8.000\mathrm{b}$ & $48$ & $0.267\,\mathrm{s}$ & \textbf{Rec.\ (Row~1)} \\
+\curve{Bandersnatch} ($a_{\mathrm{ed}}=-5$, $253\mathrm{b}$) & Schnorr & $12\mathrm{b}+0\mathrm{b}$ one-sided MSB & $(+4,+21)$ & $5.795\mathrm{b}^\dagger$ & $56$ & $0.446\,\mathrm{s}$ & \textbf{Rec.\ (Row~57)} \\
+\curve{BLS12-381} $G_1$$^\star$ ($v_2=32$, $255\mathrm{b}$) & ECDSA$^\ddagger$ & $8\mathrm{b}$ one-sided $k_1$ LSB & $2^{-8}w_2$ & $8.000\mathrm{b}$ & $48$ & $0.252\,\mathrm{s}$ & \textbf{Rec.\ (Row~1)} \\
+\curve{Pallas}$^\star$ ($v_2=32$, $255\mathrm{b}$) & ECDSA$^\ddagger$ & $8\mathrm{b}$ LSB / $10\mathrm{b}$ MSB & $2^{-8}w_1$ / $(-2,1)$ & $8.29/9.21\mathrm{b}$ & $48$ & $0.237/0.247\,\mathrm{s}$ & \textbf{Rec.\ (Row~1)} \\
+\curve{Pallas} (\curve{RedPallas}, $255\mathrm{b}$) & RedDSA & $8\mathrm{b}$ LSB / $10\mathrm{b}$ MSB & $2^{-8}w_1$ / $(-2,1)$ & $8.29/9.21\mathrm{b}$ & $48$ & $0.271/0.270\,\mathrm{s}$ & \textbf{Rec.\ (Row~1)} \\
+\curve{BLS12-377} ($v_2=47$, $253\mathrm{b}$) & ECDSA$^\ddagger$ & $8\mathrm{b}$ one-sided $k_1$ LSB & $2^{-8}(w_1-w_2)$ & $7.500\mathrm{b}$ & $48$ & $0.285\,\mathrm{s}$ & \textbf{Rec.\ (Row~1)} \\
+\curve{BW6-761} ($v_2=46$, \textbf{$377\mathrm{b}$}) & ECDSA$^\ddagger$ & $8\mathrm{b}$ one-sided $k_1$ LSB & $2^{-8}w_2$ & $7.632\mathrm{b}$ & $76$ & $1.983\,\mathrm{s}$ & \textbf{Rec.\ (Row~1)} \\
+\bottomrule
+\end{tabular}}\par}
+\vspace{2pt}
+\begin{flushleft}
+\scriptsize $^\dagger$Evaluated under the natural $\Z[\sqrt{-2}]$-metric limb bound $|k_2|\le\sqrt{n_{\mathrm{Band}}/8}$ ($5.325\mathrm{b}$ under equal $\sqrt{n_{\mathrm{Band}}}/2$ bounds); lift written in Corollary~\ref{cor:bandersnatch}'s canonical primitive dual basis $(w_1,w_2)=(-b_1,-a_1)$ (congruent modulo $n_{\mathrm{Band}}$ to $(-21,2)$ in the index-$2$ basis $(a_1,-2b_1)$).
+$^\star$Baseline CPU runs paired with legacy controls ($0/3$ FP) without separate clean-key runs.
+$^\ddagger$On-curve ECDSA linear-\HNP\ testbed over $G_1$ subgroups (deployed protocols use Schnorr, DLEQ, or VRF congruences).
+\end{flushleft}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_zk_atlas_and_oncurve.pdf}
+\caption{ZK $2$-adicity dichotomy and live on-curve recoveries. (a)~NTT-friendly $v_2=32$--$47$ curves (\curve{Pallas}/\curve{Vesta}, \curve{BLS12-381}, \curve{BLS12-377}, \curve{BW6-761}) collapse to full slope-$1.0$ ($\eeff = e + O(1)$) while \curve{BN254} escapes to $e/2-0.1038$. (b)~Six paired on-curve GMP-\LLL\ private-key recoveries across \curve{NIST~P-256} Solinas byte~$18$, \curve{RedPallas}, \curve{BLS12-377}, Twisted Edwards \curve{Bandersnatch}, and $377$-bit \curve{BW6-761} ($0/6$ legacy FP, $0/6$ clean FP).}
+\label{fig:zk_atlas}
+\end{figure}
+
+\section{Higher-Rank Obstructions and Quartic \texorpdfstring{$\Z[\zeta_{12}]$}{Z[zeta\_12]} 4D-GLV Domino Avalanche on \texorpdfstring{\curve{BLS12-381} $G_2$}{BLS12-381 G2}}
+\label{sec:4dglv}
+
+Before constructing \fourD-\GLV\ dual lattices, we prove the exact arithmetic-geometric boundary governing higher-rank endomorphism decompositions on cyclic subgroups:
+
+\begin{theorem}[Obstructions to Quaternion and Rank-$3$ \GLV\ in Cyclic Prime-Order Subgroups]
+\label{thm:quat}
+\leavevmode\nopagebreak
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,beginpenalty=10000]
+\item \textbf{Quaternion stabilizer and kernel-index obstruction.} Even on supersingular curves whose full endomorphism ring $\mathcal{O}=\operatorname{End}(E)$ is a rank-$4$ maximal order in the definite quaternion algebra $B_{p,\infty}$~\cite{silverman2009}, $\mathcal{O}$ cannot yield an $O(n^{1/4})$ \fourD-\GLV\ decomposition on a prime-order cyclic subgroup $G=\langle P\rangle\cong\Z/n\Z$ ($n\neq p$ unramified): the subgroup stabilizer $\mathcal{O}_G := \{\phi\in\mathcal{O} : \phi(G)\subseteq G\}$ has index $[\mathcal{O}:\mathcal{O}_G]=n$ and maps to commutative $\operatorname{End}_{\Z}(G)\cong\Z/n\Z$ (killing all commutators), while evaluating an $O(1)$-degree rank-$4$ order $\Phi_P:\mathcal{O}\to E[n]$ without $G$-invariance has kernel index $\#E[n]=n^2$ and Minkowski limb norm $O(n^{1/2})$. True $O(n^{1/4})$ \fourD-\GLV\ therefore requires a \emph{commutative} quartic endomorphism ring acting via an abelian surface---including the Weil restriction $\operatorname{Res}_{\F_{p^2}/\F_p}(E')$ underlying the \GLS\ Frobenius twist on \curve{BLS12-381} $G_2$~\cite{bls2003,gls2009}.
+\item \textbf{Rank-$3$ impossibility.} By Albert's classification~\cite{silverman2009}, $\dim_{\Q}\operatorname{End}^0(E)\in\{1,2,4\}$; pure rank-$3$ elliptic-curve endomorphism rings do not exist over any field.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~For an odd prime $n\neq p$ unramified in $\mathcal{O}=\operatorname{End}(E)$, $\mathcal{O}/n\mathcal{O}\cong M_2(\F_n)$ acts irreducibly on $E[n](\bar{\F}_p)\cong(\Z/n\Z)^2$, so $\mathcal{O}$ does not preserve the $1$-dimensional line $G=\langle P\rangle$. Restricting to the Borel stabilizer suborder $\mathcal{O}_G=\{\phi\in\mathcal{O}:\phi(G)\subseteq G\}$ induces a ring homomorphism $\rho:\mathcal{O}_G\to\operatorname{End}_{\Z}(G)\cong\Z/n\Z$ whose commutativity forces $[x,y]\in\ker\rho$ for all $x,y\in\mathcal{O}_G$; every commutative subalgebra of $B_{p,\infty}$ has $\Q$-dimension $\le 2$, and $[\mathcal{O}:\mathcal{O}_G]=n$ forces any rank-$4$ $\Z$-basis inside $\mathcal{O}_G$ to carry unusable isogeny degree $\Omega(n)$. Even dropping $G$-invariance and evaluating $\Phi_P:\mathcal{O}\to E[n]$ via $\alpha\mapsto\alpha(P)$, surjectivity onto $E[n]$ gives $[\mathcal{O}:\ker\Phi_P]=\#E[n]=n^2$, so Minkowski reduction in $\Z^4$ yields $(\det\ker\Phi_P)^{1/4} = (n^2)^{1/4} = O(n^{1/2})$ rather than $O(n^{1/4})$.
+(2)~By Albert's classification of division algebras with positive Rosati involution~\cite{silverman2009}, $\operatorname{End}^0(E)$ is $\Q$ (dimension~$1$), an imaginary quadratic field (dimension~$2$), or a definite quaternion algebra over $\Q$ (dimension~$4$), excluding dimension~$3$.
+\end{proof}
+
+On \curve{BLS12-381} $G_2 \subset E'(\F_{p^2})$~\cite{bls2003,gls2009,blstlib} (prime order $n = z^4 - z^2 + 1$ with parameter $z = -\texttt{0xd201000000010000}$ and $2^{16}\mid z$), the untwist--Frobenius--twist map $\psi(P)=[z]P$ ($\psi^4 - \psi^2 + 1 = 0$) acts as an $\F_p$-endomorphism of the Weil restriction abelian surface $\operatorname{Res}_{\F_{p^2}/\F_p}(E')$ inducing a $\Z[\zeta_{12}] \cong \Z[X]/(X^4-X^2+1)$-module structure on $G_2$. This decomposes any $255$-bit scalar into four $0$-indexed $64$-bit limbs $k \equiv k_0 + k_1 z + k_2 z^2 + k_3 z^3 \pmod n$ ($|k_a| \le |z|/2 \approx 2^{62.71}$, whereas rank-$2$ \GLV\ curves use $1$-indexed $(k_1, k_2)$).
+
+\smallskip\noindent\textbf{Simulation-scope disclosure.}
+Unlike Section~\ref{sec:solinas}'s on-curve point-verified recoveries, all \curve{BLS12-381} $G_2$ experiments in Sections~\ref{sec:4dglv} and~\ref{sec:bls_b200} execute as \textbf{purely algebraic $\Z/n\Z$ \HNP\ simulations}: they sample modular tuples $t_i \leftarrow (\Z/n\Z)^\times$, $u_i \equiv \sigma_i k_i - t_i d \pmod n$ (with random $50\%$ sign flips $\sigma_i \in \{\pm 1\}$) directly in $\Z/n\Z$ without executing sextic-twist point arithmetic in $E'(\F_{p^2})$. Any linear-\HNP\ protocol over $G_2$ (such as $G_2$ Schnorr proofs of possession or Chaum--Pedersen DLEQ proofs) produces the identical modular congruence \eqref{eq:hnp_cong} once public points are hashed into challenges.
+
+\begin{theorem}[{Quartic $\Z[\zeta_{12}]$ \fourD-\GLV\ Dual Basis, All-$4$-Limbs $4\times$ $2$-Adic Super-Amplification, and $6\times$ Unit Rotation}]
+\label{thm:4dglv}
+On \curve{BLS12-381} $G_2$ ($n = z^4 - z^2 + 1$, $z = -\texttt{0xd201000000010000}$, $v_2(z)=16$), define the \fourD\ dual basis
+\[
+(w_0,w_1,w_2,w_3) \;:=\; (z^3-z,\; z^2-1,\; z,\; 1)\bmod n.
+\]
+Writing $x \modsym n \in (-n/2, n/2]$ for the centered residue, its normalized $4\times 4$ frequency matrix $F_4$ with entries $(F_4)_{ab} = ((w_a z^b \modsym n)\cdot |z|)/n$ satisfies the exact rational determinant identity
+\[
+|\det F_4| \;=\; \frac{|z|^4}{z^4 - z^2 + 1} \;=\; 1 + 4.367\times 10^{-39}
+\]
+(equal to $1$ to $38$ decimal places) and off-diagonal crosstalk $\max_{a\neq b}|(F_4)_{ab}| = |z|^{-1} + O(|z|^{-3}) = 6.608\times 10^{-20} \approx 2^{-63.71}$. Because $2^{16}\mid z$, \textbf{all four $64$-bit limbs} achieve full slope-$1.0$ $2$-adic super-amplification ($4\times$ over the generic \fourD\ $e/4$ rate) for any single-limb LSB leak $2^e \mid k_a$ ($e \le 16$, remaining three limbs uniform):
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item $2^e\mid k_0$: $w = 2^{-e}\cdot 1 = 2^{-e}w_3\bmod n \implies \eeff = e$ ($16.000\mathrm{b}$ at $e=16$).
+\item $2^e\mid k_1$: $w = 2^{-e}(z^3-z) = 2^{-e}w_0\bmod n \implies \eeff = e$ ($16.000\mathrm{b}$ at $e=16$).
+\item $2^e\mid k_2$: unrotated $2^{-e}w_1$ yields $0.000\mathrm{b}$ ($100\%$ blind), whereas $w = 2^{-e}(w_1+w_3) = 2^{-e}z^2\bmod n \implies \eeff = e - 0.5\mathrm{b}$ ($15.500\mathrm{b}$ at $e=16$).
+\item $2^e\mid k_3$: $w = 2^{-e}z = 2^{-e}w_2\bmod n \implies \eeff = e$ ($16.000\mathrm{b}$ at $e=16$).
+\end{enumerate}
+Moreover, the companion matrix $T_z \in \mathrm{GL}_4(\Z)$ of $\Phi_{12}(X) = X^4 - X^2 + 1$ satisfies $T_z^6 = -I_4$, mapping every nonzero \fourD\ dual-kernel vector $\mathbf{c}$ to $6$ projectively distinct ($\pm$-non-collinear) dual vectors $\{T_z^\nu \mathbf{c}\}_{\nu=0}^5$ at zero additional sieving cost, with Euclidean norms bounded within the golden-ratio singular-value envelope $\varphi^{-1}\|\mathbf{c}\|_2 \le \|T_z^\nu \mathbf{c}\|_2 \le \varphi\|\mathbf{c}\|_2$ ($\varphi = \frac{1+\sqrt{5}}{2} \approx 1.618$; whereas Corollary~\ref{cor:multispectrum}'s \oneD\ pool reuse preserves $\|\mathbf{c}\|_2$ identically).
+\end{theorem}
+
+\begin{proof}
+Using $z^4 \equiv z^2 - 1$, $z^5 \equiv z^3 - z$, and $z^6 \equiv -1 \pmod n$ yields the exact polynomial expansions:
+\begin{align*}
+w_0 k \;=\; z^5 k &\;\equiv\; -k_1 - (k_0+k_2)z - k_3 z^2 + k_0 z^3,\\
+w_1 k \;=\; z^4 k &\;\equiv\; -(k_0+k_2) - (k_1+k_3)z + k_0 z^2 + k_1 z^3,\\
+w_2 k \;=\; z^1 k &\;\equiv\; -k_3 + k_0 z + (k_1+k_3)z^2 + k_2 z^3,\\
+w_3 k \;=\; z^0 k &\;\equiv\; k_0 + k_1 z + k_2 z^2 + k_3 z^3,\\
+z^2 k &\;\equiv\; -k_2 - k_3 z + (k_0+k_2)z^2 + (k_1+k_3)z^3 \pmod n.
+\end{align*}
+Since $z = -|z| < 0$ and $|z|^3/n = |z|^{-1} + O(|z|^{-3})$, the leading $O(z^3)$ terms of $(w_0 k, w_1 k, w_2 k, w_3 k)$ isolate $(k_0, k_1, k_2, k_3)$ respectively with diagonal entries $-1 + O(|z|^{-2})$ and off-diagonal crosstalk $\le |z|^{-1} = 6.608\times 10^{-20}\approx 2^{-63.71}$. Evaluating exact signed residues in $F_4 = \frac{|z|}{n}\bigl[(w_a z^b\modsym n)\bigr]$ gives $|\det F_4| = |z|^4/n = |z|^4/(z^4-z^2+1) = 1 + 4.367\times 10^{-39}$.
+
+For $2$-adic super-amplification ($e\le 16$, $2^{16}\mid z$), the $O(1)$ constant terms of $w_3 k$, $w_0 k$, $z^2 k$, and $w_2 k$ isolate $+k_0$, $-k_1$, $-k_2$, and $-k_3$ respectively (corresponding to $2^{-e} z^{s_{\mathrm{rot}}} k$ for $s_{\mathrm{rot}} \in \{0, 5, 2, 1\}$). Because $2^e \mid k_a$ on the constant term and $2^e \mid z$ on every $z, z^2, z^3$ term, multiplication by $2^{-e}\bmod n$ performs exact integer division by $2^e$ without modular wrap-around. For $a \in \{0, 1, 3\}$, the residual is dominated by a single uniform limb on $z^3/2^e$ of width $n/(2\cdot 2^e)$, giving $\eeff = e$; for $a = 2$ ($z^2 k$), the $z^3/2^e$ coefficient is $(k_1 + k_3)$, whose variance is twice that of a single limb, giving exact $\eeff = e - 0.500\mathrm{b}$ (whereas $w_1 k$ has constant term $-(k_0 + k_2)$, which is odd half the time when $k_0$ is uniform, scrambling $2^{-e} w_1 k \bmod n$). Note likewise why $(z^0, z^1, z^4, z^5)$ rather than $(z^0, z^1, z^2, z^3)$ forms the orthogonal MSB basis: $z^2 d$ and $z^3 d$ mix two limbs in their $O(z^3)$ term, whereas $z^4 \equiv z^2 - 1$ and $z^5 \equiv z^3 - z$ isolate pure $d_1 z^3$ and $d_0 z^3$. Finally, $\Phi_{12}(X) = X^4 - X^2 + 1$ divides $X^6 + 1$ with primitive $12$th-root eigenvalues, so $T_z^6 = -I_4$, $\{T_z^\nu\mathbf{c}\}_{\nu=0}^5$ are pairwise $\pm$-non-collinear, and direct SVD of $T_z^\nu$ ($1\le\nu\le 5$) gives singular values in $\{\varphi, 1, \varphi^{-1}\}$.
+\end{proof}
+
+\smallskip\noindent\textbf{Empirical CPU verification of Theorem~\ref{thm:4dglv}.}
+On $M=31$ synthetic signatures ($\dim = 4m = 124$, key-free $B=0$), $\Z[\zeta_{12}]$ $6\times$ unit rotation expands a $56$-dimensional projected tail sieve from $K = 9{,}908 \to 59{,}448$ dual vectors in $25.71\,\mathrm{s}$ (pool minimum norm unchanged at $21.071$; projective $\pm$-deduplication applies whenever a full-dimensional sieve spans multiple $T_z$-cosets), boosting balanced $4\times 5.00\mathrm{b}$ detection from $+45.661\sigma$ to $\mathbf{+85.009\sigma}$ (clean $H_0$ control: $-0.025\sigma$; boundary $4\times 4.00\mathrm{b}$ at $M=31$: $+1.286\sigma \to +2.496\sigma$). In primal GMP-\LLL\ ($m=48$), $8\mathrm{b}$ single-limb $k_0$-MSB via $w_0$ and $8\mathrm{b}$ $k_1$-LSB via $2^{-8}w_0$ both recover the full $255$-bit key on Row~$1$ in $0.260\,\mathrm{s}$ and $0.267\,\mathrm{s}$, whereas unrotated $w=1$ fails ($0/2$).
+
+\begin{corollary}[Zero-Sieve Unit-Group Multi-Spectrum Key-Bit Multiplication ($4B$ Bits from One Sieve)]
+\label{cor:multispectrum}
+Every dual basis multiplier in Theorem~\ref{thm:4dglv} is an exact power of $z \bmod n$:
+\[
+w_3 \equiv z^0,\qquad w_2 \equiv z^1,\qquad
+w_1 \equiv z^2-1 \equiv z^4,\qquad w_0 \equiv z^3-z \equiv z^5 \pmod n,
+\]
+each with unit frequency norm $1 + O(|z|^{-2})$ ($<2^{-63.7}$ crosstalk) on balanced $4$-limb bias. Consequently, given a \emph{single} \oneD\ full-rank partial-dual pool $(\mathbf{c}, A)$ harvested for $w_3 = 1$ ($\sum_{j=1}^m c_j t_j \equiv A \pmod n$), multiplying by $w_a$ yields
+\[
+\sum_{j=1}^m c_j(w_a u_j) + A(w_a d\bmod n) \;\equiv\; \sum_{j=1}^m c_j \sigma_j (w_a k_j) \pmod n
+\qquad \forall\, a \in \{0,1,2,3\}
+\]
+with \textbf{zero norm inflation (variance factor $\mathrm{vf}=1.0000$)}. Evaluating four \FFT s on that single sieve locks the top $B$ bits of every $64$-bit balanced key limb $(d_0, d_1, d_2, d_3)$ ($d \equiv \sum_{a=0}^3 d_a z^a \pmod n$, $|d_a|\le |z|/2$), reducing unknown private-key entropy from $255\mathrm{b}$ to $255 - 4B$ bits ($95\mathrm{b}$ at $B=40$; $71\mathrm{b}$ at $B=46$) and enabling immediate Round-$2$ Primal Kannan GMP-\LLL\ full $255$-bit key recovery with zero Round-$2$ sieving or \FFT.
+\end{corollary}
+
+\begin{proof}
+Since $z^4\equiv z^2-1\pmod n$, multiplying by $z$ gives $z^5\equiv z^3-z=w_0$, confirming $(w_3,w_2,w_1,w_0)\equiv (z^0,z^1,z^4,z^5)\pmod n$. Given $\sum_{j=1}^m c_j t_j \equiv A\pmod n$, multiplying $u_j + t_j d \equiv \sigma_j k_j\pmod n$ by $c_j w_a$ and summing over $j$ leaves $\mathbf{c}$ and $A$ unchanged ($\|\mathbf{c}\|_2$ invariant, $\mathrm{vf}=1.0000$) while shifting the target frequency to $(w_a d \bmod n)/n$. Because $(w_a d\modsym n)/n = -d_a/|z| + O(|z|^{-1})$ with off-diagonal crosstalk $< 2^{-63.7} \ll 2^{-B}$ by Theorem~\ref{thm:4dglv}, locking the top $B$ bits of $(w_a d \bmod n)/n$ for $a=0,1,2,3$ pins each signed limb $d_a$ within $\pm |z|/2^{B+1}$ (and supplies four direct modular prefix congruences $z^{s_{\mathrm{rot}}} d \bmod n$ to Round-$2$ Kannan \LLL), leaving $255 - 4B$ unknown bits.
+\end{proof}
+
+\subsection{Live End-to-End 255-Bit Domino Avalanche from a Single Sieve}
+\label{subsec:domino}
+
+In an algebraic $\Z/n\Z$ \HNP\ simulation on $4\times$ NVIDIA B200 GPUs (balanced $4\times 3.25\mathrm{b}$, $M=160, m=112, B=40, R=32$; Figures~\ref{fig:domino}--\ref{fig:waffle_domino}), a \emph{single} $400.08\,\mathrm{s}$ \oneD\ sieve ($w_3=1, K=33{,}557{,}915$) drives four zero-sieve orthogonal \FFT s that lock all $4\times 40 = 160$ upper key bits simultaneously:
+$z^5 d$ at \textbf{$+41.418\sigma$} ($\mathrm{err}=0.167$),
+$z^4 d$ at \textbf{$+36.912\sigma$} ($\mathrm{err}=0.135$),
+$z^1 d$ at \textbf{$+30.845\sigma$} ($\mathrm{err}=0.240$), and
+$z^0 d$ at \textbf{$+64.007\sigma$} ($\mathrm{err}=0.067$) against clean $H_0$ nulls of $6.84$--$7.54\sigma$ ($\tcrit = 8.039\sigma$). Feeding those four $40$-bit spectral approximations together with $28$ signatures into a Round-$2$ Primal Kannan GMP-\LLL\ lattice ($\dim = 3 + 3\times 28 + 2 = 89$, stacking $z^1 d, z^4 d, z^5 d$ prefix congruences with $3$ channels across $28$ signatures centered around $z^0 d$) recovers the \textbf{exact full $255$-bit private key $d_{\mathrm{true}}$ on Row~$0$ in $0.816\,\mathrm{s}$} ($3{,}073$ \LLL\ iterations; paired clean control \textsc{false}; total end-to-end wall time $568.44\,\mathrm{s}$, comprising $400.08\,\mathrm{s}$ sieving, $167.54\,\mathrm{s}$ across four $2\times$ half-bin signal and matched-null $B=40$ \FFT s, and $0.816\,\mathrm{s}$ Round-$2$ \LLL).
+
+By contrast, a controlled ablation using a \fourD-coupled sieve at $M=48$ ($m=44, B=40, R=48, K=49.67\mathrm{M}$) locks $z^0 d$ ($+69.978\sigma, \mathrm{err}=0.122$) and $z^1 d$ ($+42.149\sigma, \mathrm{err}=0.290$) yet loses coherence on $z^4 d$ ($7.238\sigma$) and $z^5 d$ ($7.203\sigma$) due to non-orthogonal $\pm z^2, \pm z^3$ two-limb mixing ($\mathrm{vf}=2$) and $2 c_j^{(a)} c_j^{(b)}$ cross-limb variance coupling---confirming that the \oneD\ $w_3=1$ sieve is uniquely optimal for full $4B$ Domino Avalanche extraction.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_domino_avalanche_pipeline.pdf}
+\caption{End-to-end $255$-bit \curve{BLS12-381} $G_2$ Domino Avalanche (algebraic $\Z/n\Z$ \HNP\ simulation on $4\times$ NVIDIA B200) and \oneD-vs.-\fourD\ ablation. (a)~A single $400.1\,\mathrm{s}$ \oneD\ sieve ($M=160, K=33.6\mathrm{M}$) locks $4\times 40=160\mathrm{b}$ across four zero-sieve \FFT s before Round-$2$ Primal Kannan GMP-\LLL\ ($\dim=89$) recovers the exact $255$-bit key on Row~$0$ in $0.816\,\mathrm{s}$. (b)~\oneD\ orthogonal pooling ($\mathrm{vf}=1.00$) locks $4/4$ spectra whereas \fourD\ sieving ($M=48$) loses $z^4 d, z^5 d$ to two-limb mixing and cross-limb coupling.}
+\label{fig:domino}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_waffle_domino_255b.pdf}
+\caption{Bit-level $16\times 16$ progression of the $255$-bit \curve{BLS12-381} $G_2$ Domino Avalanche (dashed lines separate the four $64$-bit limbs): (a)~all $255$ key bits initially unknown; (b)~one $400.1\,\mathrm{s}$ \oneD\ sieve plus four zero-sieve \FFT s lock the upper $40$ bits of every limb ($160/255$ bits); (c)~$0.816\,\mathrm{s}$ later, Round-$2$ Primal Kannan GMP-\LLL\ recovers all $255/255$ bits on Row~$0$ (clean control: $0\%$).}
+\label{fig:waffle_domino}
+\end{figure}
+
+\section{Trillion-Bin NVIDIA B200 4D-GLV Frontier: Sub-Bit-per-Limb Breaking and Zero-BKZ HBM3e GPU Wagner}
+\label{sec:bls_b200}
+
+Scaling across $2\times$--$8\times$ NVIDIA B200 GPUs per run ($183\,\mathrm{GiB}$ HBM3e per GPU, in algebraic $\Z/n\Z$ \HNP\ simulations) combines three GPU engines: (i)~a supercritical $N=2.10\mathrm{M}$ BGJ1 + G6K~\cite{g6k2019} triple-sieve partial-dual harvester; (ii)~a zero-\BKZ\ Disjoint-Half Target-Prefix HBM3e GPU Wagner collision engine~\cite{wagner2002} ($L=6$, sparse weight $\|\mathbf{c}\|_0 = 2^{L+1} = 128$, root window $b_0 \in \{23, 27\}$, step $29\mathrm{b}$, list cap $N_{\mathrm{cap}}=395\mathrm{M}$ using a post-order depth-first stack that halves peak VRAM to fit single-GPU HBM3e at $13.2$--$13.3\,\mathrm{s}$/tree); and (iii)~an exact $128$-bit integer (\code{__uint128_t}) Coset-Sharded Bailey \FFT\ verified bit-exact up to $B=48$ ($281.47\mathrm{T}$ bins) and $B=50$ ($1.126\mathrm{Q}$ bins).
+
+Table~\ref{tab:bls_b200} and Figures~\ref{fig:bls_frontier}--\ref{fig:bls_wagner} report the complete progression across three benchmark tracks: balanced $4$-limb bias (\textbf{Runs B1--B7}), single-limb $2$-adic LSB leakage $8 \mid k_0$ (\textbf{Runs L1--L2}, $0.750\mathrm{b}$/limb), and sparse $2$-limb sub-$1\%$ bias (\textbf{Runs S1--S2}, down to $0.6125\mathrm{b}$/limb $= 99.039\%$ random at $B=48$).
+
+\begin{table}[htbp]
+\caption{NVIDIA B200 trillion-bin \curve{BLS12-381} $G_2$ \fourD-\GLV\ spectral prefix-lock progression on local synthetic keys (algebraic $\Z/n\Z$ \HNP\ simulations; $\mathrm{M}=10^6, \mathrm{B}=10^9, \mathrm{T}=10^{12}$). Critical thresholds $\tcrit$ reflect $N_{\mathrm{grid}}=2^B$ ($1\times$ integer \FFT) on Runs~B1--B7 and~S2, and $N_{\mathrm{grid}}=2^{B+1}$ ($2\times$ half-bin \FFT) on Runs~L1, L2, and~S1. Matched $H_0$ nulls suppress GPU argmax extraction on Runs~B7, L1--L2, and S1--S2, and evaluate independent uniform random phases on Runs~B1--B6.}
+\label{tab:bls_b200}
+{\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+Run & Bias regime & Method & $M, B, R$ & $K_{\mathrm{total}}$ ($\min_c$) & Peak $Z_{\mathrm{re}}$ ($\mathrm{ray}$) & Null ($\tcrit$) & $\mathrm{err}$ / $2^B$ & Outcome \\
+\midrule
+B1 & $4\times 4.00\mathrm{b}$ & \fourD\ ZS Sieve & $48, 32, 8$ & $1.55\mathrm{M}$ ($14.697$) & $\mathbf{+250.78\sigma}$ ($382.2$) & $6.216$ ($7.24$) & $\mathbf{0/4.29\mathrm{B}}$ & \textsc{locked} \\
+B2 & $4\times 3.25\mathrm{b}$ & \fourD\ FR Sieve & $48, 40, 32$ & $16.8\mathrm{M}$ ($13.038$) & $\mathbf{+30.584\sigma}$ ($44.78$) & $7.375$ ($7.95$) & $\mathbf{0/1.10\mathrm{T}}$ & \textsc{locked} \\
+B3$^\ddagger$ & $4\times 3.00\mathrm{b}$ & \fourD\ FR ($M{=}48$) & $48, 42, 80$ & $41.9\mathrm{M}$ ($12.728$) & $+2.281\sigma^\ddagger$ ($7.202$) & $7.206$ ($8.12$) & --- & $M{=}48$ cliff \\
+\textbf{B4}$^\ddagger$ & \textbf{$4\times 3.00\mathrm{b}$} & \fourD\ FR Sieve & $160, 44, 112$ & $\mathbf{58{,}733{,}054}$ ($12.450$) & $\mathbf{+13.717\sigma}$ ($19.046$) & $7.448$ ($8.29$) & $\mathbf{0/17.6\mathrm{T}}$ & \textsc{locked} \\
+B5 & $4\times 2.90\mathrm{b}$ & \fourD\ $N{=}2\mathrm{M}$ & $320, 46, 160$ & $335.6\mathrm{M}$ ($11.958$) & $+8.135\sigma$ ($10.82$) & $7.625$ ($8.45$) & $\mathbf{0/70.4\mathrm{T}}$ & sub-$\tcrit$ \\
+B6 & $4\times 2.90\mathrm{b}$ & \fourD\ $N{=}2\mathrm{M}$ & $512, 46, 256$ & $536.9\mathrm{M}$ ($11.832$) & $\mathbf{+9.625\sigma}$ ($12.83$) & $7.708$ ($8.45$) & $\mathbf{-1/70.4\mathrm{T}}$ & \textsc{locked} \\
+\textbf{B7} & \textbf{$4\times 2.50\mathrm{b}$} & \textbf{HBM3e Wagner} & $268.4\mathrm{M}, 46, 256$ & $\mathbf{72.7\mathrm{M}}$ ($11.31$) & $\mathbf{+14.115\sigma}$ (int) & $7.939$ ($8.45$) & $\mathbf{0.492/70.4\mathrm{T}}$ & \textsc{locked} \\
+\midrule
+L1$^\star$ & $3\mathrm{b}$ $k_0$-LSB ($\mathbf{0.750\mathrm{b}}$) & $2^{-3}w_3$ ($4\times$) & $512, 42, 64$ & $67.1\mathrm{M}$ ($12.207$) & $+7.814\sigma$ (hb) & $7.378$ ($8.21$) & $\mathbf{0.388/4.40\mathrm{T}}$ & $p_{\mathrm{FWER}}{=}0.024$ \\
+\textbf{L2}$^{\dagger\star}$ & \textbf{$3\mathrm{b}$ $k_0$-LSB ($\mathbf{0.750\mathrm{b}}$)} & \textbf{$2^{-3}w_3$ ($4\times$)} & $\mathbf{512, 42, 112}$ & $\mathbf{117.5\mathrm{M}}$ ($12.369$) & $\mathbf{+18.985\sigma}$ (int) & $7.378^\dagger$ ($8.21$) & $\mathbf{0.147/4.40\mathrm{T}}$ & $\mathbf{p_{\mathrm{FWER}}{=}1.01{\times}10^{-67}}$ \\
+\midrule
+S1 & Sparse $2$L ($0.8125\mathrm{b}$) & HBM3e Wagner & $67.1\mathrm{M}, 40, 32$ & $8{,}859$ ($11.31$) & $+12.087\sigma$ (int) & $7.130$ ($8.04$) & $\mathbf{0.376/1.10\mathrm{T}}$ & \textsc{locked} \\
+\textbf{S2} & \textbf{Sparse $2$L ($\mathbf{0.6125\mathrm{b}}$)} & \textbf{HBM3e Wagner} & $\mathbf{268.4\mathrm{M}, 48, 160}$ & $\mathbf{181.6\mathrm{M}}$ ($11.31$) & $\mathbf{+14.356\sigma}$ (int) & $7.789$ ($8.61$) & $\mathbf{0.250/281.5\mathrm{T}}$ & \textsc{locked} \\
+\bottomrule
+\end{tabular}}\par}
+\vspace{2pt}
+\begin{flushleft}
+\scriptsize $^\dagger$Run~L1's matched $B=42$ empirical null ($7.3776\sigma$, vs.\ analytical $\tcrit = 8.2067\sigma$) is reported for Run~L2 because L2's auxiliary null evaluation re-instantiated a fixed PRNG seed on each sample (yielding a degenerate constant-phase score $3581.59\sigma$ in the raw log, whereas the $H_1$ signal pass used independent random signatures and locked its secret key on the $1\times$ integer grid: $Z_{\mathrm{int}}=+18.9846\sigma > Z_{\mathrm{half}}=+18.9332\sigma$, $\mathrm{err}=0.1465/4.40\mathrm{T}$ bins, exact $2\times$-grid $p_{\mathrm{FWER}} = 2^{43}\operatorname{erfc}(18.9846/\sqrt{2})/2 = 1.01\times 10^{-67}$, or $5.03\times 10^{-68}$ on the $1\times$ grid).
+$^\star$By Theorem~\ref{thm:4dglv}'s $0$-indexed limb convention, Runs~L1 and~L2 inject $8\mid k_0$ and lift via $2^{-3}w_3 = 2^{-3}\cdot 1\bmod n_{\mathrm{BLS}}$.
+$^\ddagger$Unmixed weighting rows: Run~B3 reports $Z(d_{\mathrm{true}})=+2.281\sigma$ with grid maximum $7.202\sigma$ and null $7.206\sigma$ under exact \fourD\ product-sinc weights (Gaussian $e=3.0$ weights gave $Z(d_{\mathrm{true}})=+2.330\sigma, \max=7.069\sigma$, null $7.226\sigma$). Run~B4 likewise reports exact \fourD\ product-sinc weights ($+13.717\sigma, \mathrm{ray}=19.046, \mathrm{SNR}_{\mathrm{theo}}=8.791\sigma, 59.09\,\mathrm{s}$ \FFT, null $7.448\sigma$, $z_{\mathrm{true}}=2{,}465{,}087{,}093{,}278$; Gaussian $e=3.00$ weights gave $+13.723\sigma, \mathrm{ray}=19.057$, null $7.475\sigma$, $59.49\,\mathrm{s}$ \FFT). In Run~B6, $Z(d_{\mathrm{true}})=+9.370\sigma$ ($z_{\mathrm{true}}=51{,}488{,}238{,}454{,}043$). In Runs~S1/S2, sparse $2$-limb nonces impose $4\mid k_0$ ($2.00\mathrm{b}$ LSB) and $|k_3|\le (|z|/2)\cdot 2^{-e_{\mathrm{msb}}}$ ($e_{\mathrm{msb}}\in\{1.25, 0.45\}$) with $k_1,k_2$ $100\%$ uniform; Run~S1 evaluated a $2\times$ signal grid against a $1\times$ null grid (inconsequential at $+12.087\sigma$ vs.\ $7.130\sigma$), and Run~S2 locks the $48$-bit prefix ($z_{\mathrm{true}}=173{,}879{,}043{,}238{,}667.25$) on the $1\times$ integer grid in $7{,}924.89\,\mathrm{s}$ ($p_{\mathrm{FWER}}\approx 1.4\times 10^{-32}$).
+\end{flushleft}
+\end{table}
+
+Three experimental milestones and two negative boundary controls merit highlight:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Sub-$1.00\mathrm{b}$/limb formal $99.9\%$ FWER break at low $M=512$ (Run~L2):}
+Applying Theorem~\ref{thm:4dglv}'s $4\times$ $2$-adic super-amplification ($2^{-3} w_3 \bmod n_{\mathrm{BLS}}$ targeting $8\mid k_0$, lifting $0.750\mathrm{b}$/limb to exact $\eeff=3.000\mathrm{b}$ on $M=512$ signatures) locks \textbf{$Z_{\mathrm{int}}=+18.9846\sigma$} ($\mathrm{err}=0.1465/4.40\mathrm{T}$ bins, $2\times$-grid $p_{\mathrm{FWER}} = 1.01\times 10^{-67}$). Note why Run~L2 exceeds its infinite-pool expectation $\mathrm{SNR}_{\mathrm{theo}} = 11.514\sigma$ by $+7.47\sigma$ whereas Run~L1 (different seed, $R=64$) scored $+7.8139\sigma$ vs.\ $8.553\sigma$: at finite $M=512$ with $R=112$ arms of $m=112$ signatures ($R m / M = 24.5\times$ reuse; Section~\ref{subsec:partial_dual}), a $3.4\%$ favorable sample-standard-deviation draw in the $512$ nonces is exponentiated by $\|\mathbf{c}\|_2^2\approx 153$--$225$ across correlated arms, amplifying realized amplitude by $1.3$--$1.65\times$ (the same finite-$M$ reuse effect lifted Run~B4 from $\mathrm{SNR}_{\mathrm{theo}}=8.791\sigma$ to $+13.717\sigma$ at $21\times$ reuse).
+\item \textbf{Zero-\BKZ\ HBM3e GPU Wagner $4\times 2.50\mathrm{b}$ and quarter-bandwidth scalloping verification (Run~B7):}
+Pushing balanced \fourD-\GLV\ $0.40\mathrm{b}$/limb below $4\times 2.90\mathrm{b}$ without a single \BKZ\ call, $R=256$ disjoint-half trees ($b_0=27$, exploiting $n_{\mathrm{BLS}}\approx 0.453\cdot 2^{256}$) emit $K=72{,}660{,}921$ weight-$128$ vectors on $w = w_3 = 1$ (isolating $k_3$'s $2.50\mathrm{b}$ MSB with $\mathrm{amp}_1 = \sinc(2^{-2.50}) = 0.949383$ and $\mathrm{SNR}_{\mathrm{theo}}=15.619\sigma$, reusable across all four spectra via Corollary~\ref{cor:multispectrum}) and lock \textbf{$+14.1152\sigma$} vs.\ clean null $7.9386\sigma$ ($p_{\mathrm{FWER}}\approx 1.1\times 10^{-31}$, $3{,}416.83\,\mathrm{s} = 56.9\,\mathrm{min}$ total) at near-worst-case integer-bin offset $\mathrm{err}=0.4922$---matching the quarter-bandwidth $|A|<2^{B-2}$ analytical prediction $\sinc(0.2461)\times 15.619\sigma = 14.1088\sigma$ to \textbf{$99.95\%$} (Figure~\ref{fig:bls_wagner}(b)).
+\item \textbf{Crossing below $1\%$ total leaked bits ($2.45/255 = 0.6125\mathrm{b}$/limb, $99.039\%$ random) at live $B=48$ ($281.47\mathrm{T}$ bins; Run~S2):}
+Combining $4\mid k_0$ ($2.00\mathrm{b}$ LSB) with $|k_3|\le (|z|/2)\cdot 2^{-0.45}$ ($0.45\mathrm{b}$ MSB) while leaving $k_1, k_2$ $100\%$ uniform yields a sparse $2$-limb bias of $2.45/255$ bits ($0.6125\mathrm{b}$/limb). Multiplying by $w = 4^{-1}\bmod n_{\mathrm{BLS}}$ ($2^{16}\mid z$) compresses $|wk/n_{\mathrm{BLS}}|\le 2^{-2.45}/2 + O(2^{-62})$, giving single-signature amplitude $\mathrm{amp}_1 = \sinc(2^{-2.45}) = 0.94581$. Run~S1 first passes a $257.72\,\mathrm{s}$ certification gate at $3.25/255$ bits ($0.8125\mathrm{b}$/limb, $B=40, R=32, K=8{,}859, Z_{\mathrm{int}}=+12.0867\sigma, \mathrm{err}=0.3759/1.10\mathrm{T}$). Run~S2 then executes $R=160$ HBM3e Wagner trees ($M=2^{28}=268.4\mathrm{M}, b_0=27, N_{\mathrm{cap}}=395\mathrm{M}, 1{,}073.05\,\mathrm{s}$) emitting $K=181{,}637{,}231$ weight-$128$ vectors ($\mathrm{SNR}_{\mathrm{theo}}=15.241\sigma$), whose live $B=48$ ($281.47\mathrm{T}$-bin) \FFT\ locks \textbf{$Z_{\mathrm{int}}=+14.3561\sigma$} vs.\ matched null $7.7887\sigma$ ($\tcrit=8.6132\sigma$) at $\mathrm{err}=0.2500/281.47\mathrm{T}$ ($p_{\mathrm{FWER}}\approx 1.4\times 10^{-32}$, $7{,}924.89\,\mathrm{s}$ total).
+\emph{Scope note:} unlike the low-$M$ ($M=160$--$512$) sieve and Domino Avalanche recoveries, Run~S2 is an asymptotic GPU benchmark locking the $48$-bit prefix (rather than all $255$ bits) under a static sparse $2$-limb defect over $M=2^{28}$ signatures from one key. We also record negative $M=48$ boundary runs confirming the small-pool variance cliff: at $M=48$, the regimes $4\times 3.50\mathrm{b}$ at $B=0$ ($-0.887\sigma$), $4\times 3.00\mathrm{b}$ at $B=32$ ($R=16, K=3.11\mathrm{M}, Z(d_{\mathrm{true}})=-0.817\sigma, \max=6.22\sigma$, null $6.125\sigma$), and $4\times 3.00\mathrm{b}$ at $B=40$ ($m=35, R=64, K=33.56\mathrm{M}, \min_c=13.928$: $Z(d_{\mathrm{true}})=+0.302\sigma, \max=7.176\sigma$ under product-sinc; $+0.296\sigma, \max=7.145\sigma$, null $6.783\sigma$ under Gaussian $e=3.25$) all remained sub-threshold prior to scaling $M$ to $160$ in Run~B4.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_bls4d_frontier_and_sub1b.pdf}
+\caption{\curve{BLS12-381} $G_2$ NVIDIA B200 frontier descent and trillion-bin $Z$-scores (algebraic $\Z/n\Z$ \HNP\ simulations). (a)~Monotonic progression from $5.00\mathrm{b}$/limb down to $2.50\mathrm{b}$ balanced (Run~B7, HBM3e Wagner), $0.750\mathrm{b}$/limb (Run~L2, $8\mid k_0, M=512$), and $0.6125\mathrm{b}$/limb (Run~S2, sparse $2$-limb Wagner at $B=48$, $281.5\mathrm{T}$ bins). (b)~Peak $Z$-scores vs.\ matched clean $H_0$ nulls and formal $99.9\%$ FWER cutoffs; Run~L2 ($^\dagger$) plots Run~L1's matched $B=42$ clean null ($7.378\sigma$; see Table~\ref{tab:bls_b200}).}
+\label{fig:bls_frontier}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_bls_wagner_scaling.pdf}
+\caption{HBM3e GPU Wagner scaling on \curve{BLS12-381} $G_2$ and live quarter-bandwidth scalloping verification. (a)~Single-GPU $L=6$ ($\|\mathbf{c}\|_0=128$, $183\,\mathrm{GiB}$) vs.\ multi-node $L=5$ ($\|\mathbf{c}\|_0=64$, $>2\,\mathrm{TiB}$) curves with Run~B7 ($4\times 2.50\mathrm{b}, B=46, K=72.7\mathrm{M}, +14.12\sigma$) and Run~S2 ($0.6125\mathrm{b}$/limb, $\eeff=2.45\mathrm{b}, B=48, K=181.6\mathrm{M}, +14.36\sigma$). (b)~Quarter-bandwidth $|A|<2^{B-2}$ retains $\ge 90.03\%$ SNR even at $|\Delta z|=0.50$, verified to $99.95\%$ in Run~B7 ($\mathrm{err}=0.4922$) and within $0.5\sigma$ in Run~S2 ($\mathrm{err}=0.2500$).}
+\label{fig:bls_wagner}
+\end{figure}
+
+\section{Sub-0.04-Bit/Trace Timing Filters, Multiplicative 2PC Unmasking, and Constant-Time Defenses}
+\label{sec:zk_defenses}
+
+Next, we validate low-information timing-filter key extraction and insider multiplicative-2PC unmasking on pairing-curve $G_1$ subgroups, paired with constructive constant-time Joye--Tunstall~\cite{joyetunstall2009} \GLV\ controls (Figure~\ref{fig:hnp_defenses}). \emph{Protocol-modeling note:} both benchmarks below generate genuine on-curve ECDSA/Schnorr-style linear-\HNP\ congruences ($s_i \equiv k_i^{-1}(h_{m,i} + r_i d)\pmod n$ and $s_i \equiv (k_{A,i} k_{B,i})^{-1}(h_{m,i} + r_i d)\pmod n$); as emphasized in Section~\ref{subsec:threat_sep}, they model randomized-scalar signing, resharing DLEQ, or VRF protocols over pairing curves rather than Groth16/PLONK/Halo~2 proof-element blinding or deterministic consensus BLS:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Pairing-curve \HNP\ timing filter at $0.03687\textnormal{ bits/trace}$ ($3.25\times$ below Minerva and TPM-FAIL~\cite{minerva2020,tpmfail2020}):}
+Filtering completely uniform \GLV\ nonces through a noiseless $1$-bit $256\mid k_1$ timing oracle (Shannon mutual information $H_2(2^{-8}) = 0.03687\textnormal{ b/trace}$; retained kept-trace budget $2^{-8}\cdot 8 = 0.03125\textnormal{ b/trace}$, vs.\ $\ge 0.12\textnormal{ b/trace}$ in Minerva/TPM-FAIL) recovers exact full private keys via Theorem~\ref{thm:zk_dichotomy}'s slope-$1.0$ lifts across all three pairing curves: \curve{BLS12-381} $G_1$ ($v_2=32$, $M_{\mathrm{tot}}=14{,}197\to 52$ kept, $m=48$, Row~$1$, $0.248\,\mathrm{s}$), \curve{BLS12-377} ($v_2=47$, $M_{\mathrm{tot}}=9{,}145\to 52$ kept, $m=48$, Row~$1$, $0.248\,\mathrm{s}$), and $377$-bit \curve{BW6-761} ($v_2=46$, $M_{\mathrm{tot}}=18{,}843\to 80$ kept, $m=76$, Row~$76$, $1.819\,\mathrm{s}$). By contrast, unrotated $w=1$ fails ($0/3$) and constant-time Joye--Tunstall \GLV\ scalar multiplication (modeled as a zero-leakage $0.000\textnormal{ b/trace}$ unfiltered uniform nonce stream) is $100\%$ immune ($0/3$).
+\item \textbf{Multiplicative 2PC signing on \curve{BLS12-381} $G_1$ ($k_i\equiv k_{A,i} k_{B,i}\pmod n$~\cite{dkls2018,lindell2017}):}
+Although Party~A's uniform share $k_{A,i}$ masks Party~B's $8\mathrm{b}$ single-limb $k_1$-LSB leak against any external chain observer ($0/1$), a corrupted co-signer Party~A applies the per-signature lift $w_i = (2^{-8} w_2)\,k_{A,i}^{-1}\bmod n$ to recover the full $255$-bit effective joint key $d \bmod n$ (identically whether shared additively as $d \equiv d_A + d_B$ in threshold DKLS variants or multiplicatively as $d \equiv d_A d_B$ in $2$-party Lindell'17/DKLS18) on \textbf{Row~$1$ in $0.249\,\mathrm{s}$} ($m=48$), while constant-time execution on Party~B remains $100\%$ immune ($0/1$).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_hnp_timing_and_2pc_defenses.pdf}
+\caption{Pairing-curve \HNP\ timing-filter extraction ($0.03687\textnormal{ b/trace}$, linear signing/DLEQ model) and multiplicative-2PC unmasking over \curve{BLS12-381} $G_1$ vs.\ branchless constant-time Joye--Tunstall \GLV\ controls. All $4/4$ attacks recover full $253$--$377$-bit keys in $0.248$--$1.819\,\mathrm{s}$, while legacy/external observers ($0/4$) and constant-time defenses ($0/4$) remain completely immune.}
+\label{fig:hnp_defenses}
+\end{figure}
+
+\section{Web3 Ecosystem Blast Radius, Exploitation Playbooks, and Mitigations}
+\label{sec:web3_impact}
+
+\subsection{Protocol Blast Radius Across Eight Web3 Infrastructure Verticals}
+\label{subsec:web3_verticals}
+
+To translate Theorems~\ref{thm:zk_dichotomy}--\ref{thm:4dglv} into concrete ecosystem risk analysis for L1/L2 protocol architects, ZK library maintainers, account-abstraction wallet teams, and security auditors, Table~\ref{tab:web3_matrix} and Figure~\ref{fig:web3_impact} map vulnerable linear-\HNP\ surfaces against provably immune components across eight Web3 verticals (note: we report \emph{no} vulnerabilities in any deployed production wallet, enclave provider, or validator client named below; each project illustrates where a curve family is deployed and what implementation mistakes would trigger our algebraic amplifiers):
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Passkey Account Abstraction (\curve{EIP-7951} / \curve{RIP-7212} at \code{0x0100}) and Cloud Enclave WaaS (\curve{NIST~P-256} / \curve{secp256r1}):}
+With \curve{RIP-7212} and \curve{EIP-7951} (\code{P256VERIFY} at precompile \code{0x0100}, cutting verification from ${\sim}300\mathrm{k}$ to $3{,}450$--$6{,}900$ gas)~\cite{eip7951} live or scheduled across Ethereum mainnet, Base, Arbitrum, Optimism/\allowbreak OP~Stack, zkSync~Era (native \curve{SSO}), Scroll, Linea, Taiko, Polygon~zkEVM, and Monad, modular \curve{ERC-4337} and \curve{EIP-7702} smart accounts (\textbf{ZeroDev \curve{Kernel}}, \textbf{Biconomy \curve{Nexus}}, \textbf{Ithaca \curve{Porto}}, \textbf{Coinbase Smart Wallet}, \textbf{Safe Passkeys}, \textbf{Daimo}), Starknet native \curve{secp256r1} accounts (\textbf{Braavos}, \textbf{Cartridge}), Solana (\curve{SIMD-0075}), Sui, Aptos, TON (\code{P256_CHKSIGNU}), and Cosmos verify \curve{NIST~P-256} on-chain. On-chain account contracts themselves do not generate nonces, and certified Apple Secure Enclave, Android Titan~M2, and FIDO2 hardware authenticators using constant-time arithmetic and full-entropy DRBGs remain safe. The risk surface sits in off-chain/custom signing backends (such as custom cloud-enclave WaaS / SGX / TDX signers or embedded HSMs in the design space of \textbf{Turnkey}, \textbf{Privy}, \textbf{Dfns}, \textbf{Dynamic}, and \textbf{Lit Protocol}): if a partial-word DMA fault, uninitialized buffer byte, or zero-byte timing skip affects any $8$-bit window across bytes~$16$--$31$ (up to $120\mathrm{b}$ below the MSB), Theorem~\ref{thm:solinas} widens the zero-loss attack surface \textbf{$4\times$} ($7.50$--$8.00\mathrm{b}$ bias), surrendering the $256$-bit key in $0.267\,\mathrm{s}$ at $m=48$ (even under low-$S$ normalization, $C_{\mathrm{mid}}=0$ retains $7.00\mathrm{b}$, broken at $m\approx 56$).
+\item \textbf{ZK-Native Layer-1s and Shielded Pools (\curve{Pallas}, \curve{Vesta}, \curve{RedPallas}, \curve{Jubjub}):}
+\textbf{Mina Protocol} executes L1 payment/zkApp authorizations (\code{B62...} keys in \code{mina-signer}, observable in mempool/p2p gossip prior to recursive Kimchi/Pickles SNARK compression) and Ouroboros Samasika VRFs via fixed-key Schnorr signatures over \curve{Pallas}~\cite{pastacurves}. By Theorem~\ref{thm:zk_dichotomy}(1), \curve{Pallas} and \curve{Vesta} combine $32$ bits of slope-$1.0$ $2$-adic LSB amplification ($e + 0.2925\mathrm{b}$) with $30^\circ$ continued-fraction MSB cancellation ($+8.415\mathrm{b}$ jump at $10\mathrm{b}+0\mathrm{b}$): while default single-party \code{mina-signer} derives deterministic nonces, custom hardware/zkApp signers or VRF evaluators drawing randomized single-nonce scalars through variable-time curve backends (Shamir \GLV\ in \curve{ark-pallas} or \oneD\ \code{Add::add} \code{is_identity()} early returns in \curve{pasta\_curves}~\cite{pastacurves} v0.5.2) surrender a $255$-bit key in $0.237$--$0.271\,\mathrm{s}$ ($m=48$). In \textbf{Zcash Orchard} (\curve{RedPallas}), \textbf{Zcash Sapling} (\curve{RedJubjub})~\cite{zcashspec}, and \textbf{Namada \curve{MASP}} (IBC multi-asset shielded pool + \curve{FROST}), $1$-party spends and \textbf{\curve{ZIP-312} Re-Randomized \curve{FROST}}~\cite{rfc9591,frost2020} additively re-randomize $\mathsf{ask}_i = \mathsf{ask} + \alpha_i \bmod n$ per spend, blocking passive on-chain \HNP\ aggregation when $\alpha_i$ is fresh; moreover, compliant $2$-nonce \curve{FROST} ($k_{i,j} \equiv d_{i,j} + \rho_{i,j} e_{i,j} \pmod n$ with independent uniform $d_{i,j}, e_{i,j}$) resists small independent leaks ($2(\log_2 n - e) > \log_2 n$). Threshold exposure arises only if a faulty signer couples or reuses the second nonce ($e_{i,j} \equiv \lambda d_{i,j}$ or static $e_{i,j}$), biases the combined scalar $k_{i,j}$, or runs single-nonce signing---in which case a rogue coordinator or $1$-of-$t$ insider observing $\alpha_i$ and $z_{i,j}$ extracts $s_j$ in $0.27\,\mathrm{s}$.
+\item \textbf{ZK Identity, Anonymous Signaling, and Shielded DeFi (\curve{BabyJubjub}, \curve{Jubjub}):}
+Twisted Edwards \curve{BabyJubjub} ($251$-bit $n$, cofactor $h=8$ over $\F_{n_{\mathrm{BN254}}}$, standardized in \code{circomlib} / \curve{ERC-2494}) powers off-chain EdDSA attestations and user credentials across \textbf{World~ID} (\textbf{Worldcoin Semaphore}), \textbf{Privado~ID / Polygon~ID} (\code{iden3} verifiable credentials), \textbf{Railgun} shielded DeFi (\code{0zk} spending keys), and \textbf{MACI} anti-collusion voting. When ZK-circuit proofs wrap a private EdDSA signature inside Groth16/PLONK without exposing $(R_i, s_i)$, the key is shielded on-chain; however, off-chain credential issuers, relayers, MACI coordinators, threshold \curve{FROST-BabyJubjub} signers, or custom JS/Rust wallets replacing deterministic Poseidon-EdDSA nonces with clamped random scalars ({\upshape\ttfamily k \&=\ \textasciitilde 7}) leak $3.00\mathrm{b}$ per signature directly under Corollary~\ref{cor:bandersnatch}(2), alongside Theorem~\ref{thm:solinas}'s $4.00\mathrm{b}$ byte-$18$ \twoD\ Gauss interior recovery.
+\item \textbf{Recursive Pairing Chains, Shared Sequencers, and Private DEXs (\curve{BLS12-377}, \curve{BW6-761}, \curve{decaf377}):}
+\curve{BLS12-377}~\cite{zexe2020} and its outer pairing-chain partner \curve{BW6-761}~\cite{bw6761}---deployed in \textbf{Consensys Linea zkEVM}'s \curve{gnark} recursive prover, \textbf{Aleo} \curve{snarkVM}, \textbf{Espresso Systems}' \curve{Jellyfish} cryptographic stack, and \textbf{Celo \curve{Plumo}} (prior to Celo's 2025 OP-Stack migration)---carry the highest $2$-adic \GLV\ valuations of any deployed curves ($v_2(b_1)=47$ and $v_2(a_2)=46$, $\theta_{\mathrm{dom}}=30.00^\circ$). While recursive SNARK proving in Linea, Varuna, and \curve{Plumo} is immune, pairing-curve setup/resharing DLEQ ceremonies ($0.285$--$1.983\,\mathrm{s}$ key recovery up to $377\mathrm{b}$) and randomized \curve{snarkVM} L1 account Schnorr signing over \curve{edwards-bls12} ($h=4$) are directly exposed. Likewise, on \textbf{Penumbra} (where \curve{decaf377-rdsa} \code{SpendAuth} re-randomizes spend keys while \curve{decaf377-frost} custody shares and validator governance keys are static), Corollary~\ref{cor:bandersnatch}(2) proves that \curve{decaf377} prevents cofactor-$4$ \emph{point} attacks but cannot neutralize \emph{scalar}-level clamping bugs on randomized Schnorr/\curve{FROST} nonces.
+\item \textbf{Polkadot Ring-VRFs, Verkle (\curve{EIP-6800}), and Threshold EdDSA (\curve{Bandersnatch}/\allowbreak\curve{Banderwagon}, \curve{Sr25519}, \curve{FROST-Ed25519}):}
+While Ethereum's \curve{EIP-6800} Verkle specification uses \curve{Banderwagon} solely for deterministic Pedersen state commitments and IPA multiproofs (\textbf{immune}), \textbf{Polkadot's \curve{JAM} (\curve{Safrole}), \curve{SASSAFRAS}}, and \textbf{Individuality} protocols actively use \curve{Bandersnatch}~\cite{ringvrf2023,bandersnatch2021} for randomized Ring-VRF DLEQ tickets, exposing validator keys under variable-time $\Z[\sqrt{-2}]$ \GLV\ multiplication or scalar clamping ($0.446\,\mathrm{s}$ Row-$57$ recovery). Similarly, deterministic RFC~8032~\cite{rfc8032} \curve{Ed25519} on \textbf{Solana, Sui, Aptos, NEAR, TON, Cardano, and Cosmos} and reference Rust \curve{schnorrkel} (\curve{Sr25519} over \curve{Ristretto255}) are safe, whereas custom/hardware \curve{Sr25519} ports and \textbf{threshold \curve{FROST-Ed25519}} bridges/wallets~\cite{rfc9591} (\textbf{NEAR Chain Signatures}, \textbf{Axelar \code{tofnd}}, \textbf{Ika}) draw \emph{randomized} nonces exposed to Corollary~\ref{cor:bandersnatch}(2) and Theorem~\ref{thm:solinas}'s $127.6\mathrm{b}$ pseudo-Mersenne window.
+\item \textbf{Staking DVT, Chain-Key Subnets, Beacons, and \curve{BBS+} Credentials (\curve{BLS12-381}, $G_1/G_2$):}
+Nonce-free consensus BLS signatures on Ethereum Beacon Chain, Filecoin, Chia, and Aptos/Sui are \textbf{immune}, and a one-shot fresh DKG emits only $m=1$ proof. Exposure arises in \textbf{multi-session proactive resharings / epoch handoffs} and \textbf{reused static operator authentication Schnorr keys} across Ethereum DVT (\textbf{Obol}, \textbf{SSV Network}), \textbf{Drand} League of Entropy, \textbf{DFINITY / Internet Computer (\curve{ICP} Chain-Key \curve{NiDKG} \& \curve{vetKeys})} dealing/chunk proofs, and \textbf{Aptos} randomness DKG, alongside \textbf{\curve{BBS+} selective-disclosure/blind-issuance Sigma proofs and threshold \curve{BBS+}} credentials (\textbf{Dock}, \textbf{Mattr}, \textbf{SpruceID}, \textbf{AnonCreds~v2}) and multiplicative-2PC signing: \code{min-pk} ceremonies, \curve{BBS+} $G_1$ proofs, and 2PC execute $[k]P_1 \in G_1$ ($v_2=32$), whereas \code{min-sig} ($G_2$-pubkey) Feldman DKG/resharing (e.g., Drand $G_2$ key-share suites), $G_2$ Schnorr proofs of possession, and $G_2$ blind-BLS/DLEQ services execute $[k]P_2 \in G_2$ ($\Z[\zeta_{12}]$ \fourD-\GLV\ Domino Avalanche). Linking variable-time \curve{arkworks}~\cite{arkworks} or \curve{gnark-crypto}~\cite{gnarkcrypto} instead of constant-time \curve{blst}~\cite{blstlib} exposes persistent shares to $0.03687\,\mathrm{b}$/trace extraction and $4B$-bit Domino collapse.
+\item \textbf{EVM Rollups, Aztec/Noir, Restaking AVSs, and IVC Folding (\curve{BN254}, \curve{Grumpkin}, \curve{secq256k1}):}
+On \curve{BN254} (Ethereum \curve{EIP-196}/\curve{EIP-197}, \textbf{zkSync~Era, Scroll, Linea, Taiko, Polygon~zkEVM, EigenLayer}), Theorem~\ref{thm:zk_dichotomy}(4) proves escape from $2$-adic LSB collapse ($v_2(b_1)=3$), and deterministic EigenLayer BLS task signatures, Groth16/PLONK provers, and \textbf{Nova/CycleFold}~\cite{kothapalli2022nova} \curve{secq256k1} Pedersen commitments are \textbf{immune}. Vulnerable surfaces comprise interactive \textbf{EigenLayer AVS} threshold DKG/VRF ceremonies over \curve{BN254} (\textbf{ARPA \curve{Randcast}}, \textbf{Lagrange} ZK State Committees, \textbf{Aligned Layer}; $100\%$ $60.00^\circ$ MSB preservation + $6.255\mathrm{b}$ byte-$18$ \twoD\ Gauss recovery), native smart-account Schnorr signing over \textbf{\curve{Grumpkin}} in \textbf{Aztec/Noir}, and randomized Schnorr/DLEQ protocols over \textbf{\curve{secq256k1}} ($224.0\mathrm{b}$ PM window).
+\item \textbf{Institutional MPC Custody, Cross-Chain Bridges, and \code{dWallet} 2PC (\curve{DKLS}, \curve{Lindell'17}, \curve{GG20}/\curve{CGGMP21}, \curve{FROST}):}
+MPC custody splits cleanly by nonce algebra: (i)~in multiplicative-nonce 2PC (\textbf{Silence Laboratories \curve{DKLS18/19/23}} in \textbf{BitGo, Vultisig, MetaMask Snaps}; \textbf{Lindell'17}~\cite{dkls2018,lindell2017}; and \textbf{Ika \code{dWallet} 2PC-MPC} on Sui), a semi-honest co-signer passing every ZK proof unmasks Party~B's local \GLV/RNG leak in $0.249\,\mathrm{s}$ via $k_A^{-1}\bmod n$; (ii)~in compliant $2$-nonce \curve{FROST}/MuSig2~\cite{rfc9591} ($k_{i,j}=d_{i,j}+\rho_{i,j}e_{i,j}\bmod n$), independent uniform $(d_{i,j}, e_{i,j})$ prevent small independent leaks from reducing to $1$-unknown \HNP\ ($2(\log_2 n - e) > \log_2 n$), so exposure requires either coupled/reused nonces (e.g., $e_{i,j}\equiv\lambda d_{i,j}$, where $(1+\rho_{i,j}\lambda)^{-1}\bmod n$ restores $1$-unknown \HNP) or biasing the combined scalar $k_{i,j}$; and (iii)~in inverse-share Paillier/OT MtA threshold ECDSA (\curve{GG18}/\curve{GG20}/\curve{CGGMP21}/\curve{Cait-Sith} across \textbf{Fireblocks}, \textbf{THORChain / Maya / Binance \code{tss-lib}}, \textbf{Lit Protocol}, and \textbf{NEAR Chain Signatures}), $s_i \equiv (\sum k_j)(h_{m,i}+r_i d)$ blocks passive signature \HNP, yet interactive presigning multiplications $\Gamma_j = [\gamma_j]G$ remain vulnerable to local \GLV\ side channels.
+\end{enumerate}
+
+\subsection{Concrete End-to-End Exploitation Playbooks}
+\label{subsec:exploit_examples}
+
+To illustrate concretely how an adversary operationalizes these algebraic amplifiers against \emph{misconfigured or leaking} Web3 implementations (without implying that any live production service named above currently suffers from these bugs), we detail five end-to-end exploitation scenarios:
+
+\begin{enumerate}[label=\textbf{Scenario~\arabic*:},wide=0pt,leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Draining a Misconfigured \curve{EIP-7951}/\curve{RIP-7212} Passkey Account Signer via Interior Byte Fault ($48$ UserOps, $0.267\,\mathrm{s}$).}
+\emph{Target:} An \curve{ERC-4337} (\textbf{ZeroDev \curve{Kernel}}, \textbf{Coinbase Smart Wallet}) or \curve{EIP-7702} (\textbf{Ithaca \curve{Porto}}) account on Base/Arbitrum/Ethereum whose \emph{off-chain} custom cloud-enclave WaaS or embedded hardware signer has an RNG ring-buffer or partial-word DMA bug leaving interior byte~$18$ (bits~$144$--$151$, $104\mathrm{b}$ below MSB) zeroed or stuck---passing standard MSB/LSB health checks.
+\emph{Exploit:} A passive mempool/archive indexer scrapes $m=48$ on-chain \code{EntryPoint.handleOps} calldatas, extracting each $64$-byte \code{P256VERIFY} signature $(r_i, s_i)$ and WebAuthn digest $h_{m,i} = \mathrm{SHA256}(\mathsf{authData}\,\|\,\mathrm{SHA256}(\mathsf{clientDataJSON}))$. Setting $u_i \equiv h_{m,i} s_i^{-1}$, $t_i \equiv r_i s_i^{-1}$, midpoint $C_{\mathrm{mid}} = 2^{143} + 2^{152}\lfloor n_{\mathrm{P256}}/2^{153}\rfloor$, and Theorem~\ref{thm:solinas}'s Solinas multiplier $w_{152} \equiv -(2^{64}-2^{32}+1)\cdot 2^{40}\pmod{n_{\mathrm{P256}}}$ cancels both interior Solinas taps simultaneously ($\eeff = 8.000\mathrm{b}$). Running GMP-\LLL\ on the $50\times 50$ matrix $\mathcal{B}_{\mathrm{HNP}}$ outputs the $256$-bit key $d$ on Row~$1$ in $0.267\,\mathrm{s}$, letting the attacker forge a WebAuthn assertion calling \code{execute()} or \code{transferOwnership()} to sweep all held tokens.
+
+\item \textbf{Rogue Co-Signer Vault Takeover in Multiplicative \curve{DKLS}/\curve{Lindell'17} 2PC Custody ($48$ Co-Signings, $0.249\,\mathrm{s}$).}
+\emph{Target:} A $2$-of-$2$ institutional MPC bridge or \code{dWallet} custody split between a client/snap share (\textsf{Party~A}) and a backend signer (\textsf{Party~B}) over a \GLV\ curve where \textsf{Party~B} invokes a prover-oriented variable-time \GLV\ backend (\curve{arkworks}/\curve{gnark-crypto}) or suffers an $8$-bit limb truncation/RNG fault.
+\emph{Exploit:} Compromising only the client endpoint (\textsf{Party~A}), the attacker executes $100\%$ spec-compliant multiplicative-2PC rounds---drawing uniform $k_{A,i}$ and passing every ZK proof of knowledge---while capturing $m=48$ sessions where $256\mid k_{B,1}$ (directly via $m=48$ consecutive sessions under an $8$-bit limb bias/truncation bug, or across $\approx 1.2\times 10^4$ sessions via a co-located microarchitectural cache/branch trace isolating limb-$k_{B,1}$'s additions). While on-chain observers see uniform $k_i \equiv k_{A,i} k_{B,i}\pmod n$, \textsf{Party~A} forms $w_i = (2^{-8}w_2)k_{A,i}^{-1}\bmod n$, recovers the full $255$-bit joint key $d$ on Row~$1$ in $0.249\,\mathrm{s}$ (Section~\ref{sec:zk_defenses}), and signs unauthorized bridge withdrawals unilaterally.
+
+\item \textbf{Single-Nonce Clamping and Misconfigured-Threshold Share Extraction on \curve{Pallas}, \curve{Ed25519}, and \curve{BabyJubjub} ($0.27\,\mathrm{s}$).}
+\emph{Target:} A single-nonce randomized Schnorr/\allowbreak RedDSA/\allowbreak EdDSA signer (e.g., custom \curve{Pallas}/\allowbreak\curve{RedPallas}, \curve{BabyJubjub}, \curve{Jubjub}, or \curve{Ed25519} hardware/\allowbreak software wallet) or a misconfigured \curve{ZIP-312}/\allowbreak\curve{MASP} \curve{FROST} participant whose signer couples $e_{i,j}\equiv\lambda d_{i,j}$ or biases the combined scalar $k_{i,j}$ (noting that spec-compliant $2$-nonce \curve{FROST} with independent uniform $d_{i,j}, e_{i,j}$ resists small independent leaks).
+\emph{Exploit:} If a single-nonce signer (or a coupled-$e_{i,j}$ threshold participant after multiplying Round-$2$ shares $z_{i,j}$ by $(1+\rho_{i,j}\lambda)^{-1}\bmod n$) leaks $8\mathrm{b}$ LSBs or $10\mathrm{b}$ MSBs on $k_1$, applying $2^{-8}w_1$ ($\eeff=8.292\mathrm{b}$) or $(-2,1)$ ($\eeff=9.208\mathrm{b}$) across $48$ transcripts recovers the secret key (or share $s_j$ to a rogue coordinator observing $\alpha_i, z_{i,j}$) in $0.27\,\mathrm{s}$. Even with \emph{zero side channel}, if a custom single-nonce \curve{Ed25519}, \curve{Jubjub}, \curve{BabyJubjub}, or \curve{Bandersnatch} signer applies EdDSA bit-clamping ({\upshape\ttfamily k \&=\ \textasciitilde 7}) to ephemeral nonces $k_i$, multiplying public transcripts by $8^{-1}\bmod n$ exposes $3.00\mathrm{b}$ per signature passively.
+
+\item \textbf{Sub-$0.04\,\mathrm{b}$/Trace Microarchitectural Timing Extraction on Ring-VRFs, \curve{BBS+} Issuers, and DVT Resharings ($0.25$--$1.82\,\mathrm{s}$).}
+\emph{Target:} A persistent single-nonce DLEQ/Sigma signer---such as a \curve{Bandersnatch} Ring-VRF validator (\textbf{Polkadot \curve{SASSAFRAS}/\curve{JAM}}), a \curve{BBS+} blind-issuance service (\textbf{Dock/Mattr}), or a multi-session proactive DKG resharing operator (\textbf{Obol/SSV/Drand/\curve{ICP}})---if compiled against variable-time \GLV\ multiplication instead of constant-time \curve{blst}.
+\emph{Exploit:} Using a local or co-located microarchitectural trace (Flush+Reload, Prime+Probe, or EM/power probe isolating limb-$k_1$'s recoded digits, or sequential $[k_1]P$ timing; raw remote network latency alone is obscured by $k_2$'s random Hamming-weight variance in joint Shamir multiplication), an attacker filters $9{,}145$--$18{,}843$ signing/DLEQ calls down to the extreme $2^{-8}$ predicate tail ($52$--$80$ transcripts satisfying $256\mid k_1$, $0.03687\,\mathrm{b}$/trace) and applies Theorem~\ref{thm:zk_dichotomy}'s slope-$1.0$ lift ($2^{-8}w_2$ or $2^{-8}(w_1-w_2)$) to recover the full $253$--$377$-bit secret key in $0.248$--$1.819\,\mathrm{s}$.
+
+\item \textbf{Single-Sieve $255$-Bit \curve{BLS12-381} $G_2$ Domino Collapse on \code{min-sig} Feldman DKG and $G_2$ Blind-BLS Services ($9.5\,\mathrm{min}$ on $4\times$ B200).}
+\emph{Target:} A \code{min-sig} ($G_2$-pubkey) Feldman DKG/resharing beacon, $G_2$ Schnorr proof-of-possession registry, or $G_2$ Chaum--Pedersen DLEQ blind-signing service decomposing $[k]P_2 \in G_2$ via variable-time \fourD-\GLS/\GLV\ ($k \equiv \sum_{a=0}^3 k_a z^a$).
+\emph{Exploit:} Given $M=160$ transcripts where fixed-window/wNAF recoding leaks $3.25\mathrm{b}$ per $64$-bit limb (or $M=512$ transcripts with $3$-bit $8\mid k_0$ leakage via Run~L2), the attacker runs \emph{one} $400.1\,\mathrm{s}$ \oneD\ sieve on $w_3=1$ ($K=33.6\mathrm{M}$), evaluates four zero-sieve \FFT s across $(z^0, z^1, z^4, z^5)$ via Corollary~\ref{cor:multispectrum} to lock $160$ key bits simultaneously ($+30.8\sigma$ to $+64.0\sigma$), and recovers all $255$ bits of the $G_2$ secret key in $0.816\,\mathrm{s}$ via Round-$2$ Kannan \LLL.
+\end{enumerate}
+
+\begin{table}[htbp]
+\caption{Web3 blockchain and cryptographic protocol impact matrix mapping deployed curves, vulnerable linear-\HNP\ surfaces, immune components, and required defenses.}
+\label{tab:web3_matrix}
+{\centering\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.174\textwidth}>{\raggedright\arraybackslash}p{0.122\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\raggedright\arraybackslash}p{0.160\textwidth}>{\raggedright\arraybackslash}p{0.150\textwidth}@{}}
+\toprule
+Ecosystem / Chains & Curve(s) & Algebraic\newline Amplifier & Vulnerable Surface (\HNP) & Immune Surface & Primary\newline Mitigation \\
+\midrule
+\textbf{EVM Passkey AA \& WaaS} (\curve{EIP-7951}/\curve{7702}, ZeroDev, Porto, Turnkey, Starknet, Solana) & \curve{NIST P-256} (\curve{secp256r1}) & \textbf{$128.0\mathrm{b}$ Solinas} upper window (Thm.~\ref{thm:solinas}) & Custom TEE/WaaS/IoT RNG zero byte or DMA fault ($0.267\,\mathrm{s}$, Scen.~1) & Certified CT Secure Enclave + DRBG & RFC~6979 / hedged DRBG + full-width RNG self-test \\
+\midrule
+\textbf{Mina Protocol} (L1 \code{B62} accounts, Samasika VRF, zkApps) & \curve{Pallas} / \curve{Vesta} & $v_2{=}32$ slope-$1.0$ + $30^\circ$ CF $+8.4\mathrm{b}$ (Thm.~\ref{thm:zk_dichotomy}) & \curve{FROST-Pallas}, VRF, or custom signer var-time \GLV\ ($0.24\,\mathrm{s}$) & Kimchi/Pickles proof witness blinding & Branchless CT \GLV\ mul + hedged deterministic $k$ \\
+\midrule
+\textbf{Zcash, Namada, World~ID, Railgun} (\curve{ZIP-312}, \curve{MASP}, \curve{Semaphore}, Privado) & \curve{RedPallas}, \curve{Jubjub}, \curve{BabyJubjub} & $v_2{=}32$ slope-$1.0$; $h{=}8$ clamp; \twoD\ Gauss & Coupled/1-nonce \curve{FROST} ($0.27\,\mathrm{s}$, Scen.~3); clamped 1-nonce EdDSA $k$ & Fresh-$\alpha_i$ Orchard/\allowbreak Sapling; indep.\ $2$-nonce \curve{FROST}; in-circuit SNARKs & CT \GLV\ + indep.\ $2$-nonce \curve{FROST} + Poseidon/RFC~6979 $k$ (no clamping) \\
+\midrule
+\textbf{Aleo, Penumbra, Linea, Espresso} (\curve{snarkVM}, \curve{decaf377}, \curve{Jellyfish}, \curve{Plumo}) & \curve{BLS12-377}, \curve{BW6-761}, \curve{decaf377} & \textbf{$v_2{=}47 / 46$} slope-$1.0$ + $30^\circ$ CF ($1.98\,\mathrm{s}$ $377\mathrm{b}$) & Pairing resharing/DLEQ ($0.29\,\mathrm{s}$); \curve{snarkVM} / \curve{decaf377-frost} $k$ & Linea/\allowbreak Varuna/\allowbreak Plumo SNARKs; fresh-$\alpha_i$ \curve{decaf377-rdsa} & CT \GLV\ + canonical $\bmod\,n$ nonce sampling (no {\upshape\ttfamily \&\ \textasciitilde 7}) \\
+\midrule
+\textbf{Polkadot} (\curve{JAM}/\curve{SASSAFRAS}), \textbf{NEAR / Axelar FROST} & \curve{Bandersnatch}, \curve{Ed25519} & $\Z[\sqrt{-2}]$ $v_2{=}3$ + CF; $127.6\mathrm{b}$ PM; $h{=}4/8$ clamp & \curve{JAM}/\curve{SASSAFRAS} Ring-VRF ($0.45\,\mathrm{s}$, Scen.~4); \curve{FROST-Ed25519} $k$ & Det.\ RFC~8032 \curve{Ed25519}; Verkle Pedersen/IPA & CT $\Z[\sqrt{-2}]$ \GLV\ + wide $512\mathrm{b}\bmod n$ reduction \\
+\midrule
+\textbf{ETH DVT, ICP, Drand, BBS+} (Obol, SSV, \curve{NiDKG}, Dock, Mattr) & \curve{BLS12-381} $G_1$ \& $G_2$ & $G_1$ $v_2{=}32$; $G_2$ $\Z[\zeta_{12}]$ \fourD-\GLV\ Domino ($9.5\,\mathrm{min}$) & Resharing DLEQ, DKG auth, \curve{BBS+} proofs, $G_2$ PoP (Scen.~4--5) & \textbf{ETH2 Beacon, Filecoin, Chia, Aptos/Sui det.\ BLS} & CT \curve{blst} (avoid var-time \GLV) + hedged DKG/BBS+ $k$ \\
+\midrule
+\textbf{Aztec/Noir, EigenLayer AVSs, Nova} (ARPA \curve{Randcast}, Lagrange) & \curve{BN254}, \curve{Grumpkin}, \curve{secq256k1} & $60^\circ$ MSB ($0$ crosstalk); $224\mathrm{b}$ PM (\curve{secq256k1}) & Aztec \curve{Grumpkin} Schnorr; AVS DKG/VRF; \curve{secq256k1} Schnorr & \curve{BN254} LSB ($v_2{=}3$), EigenLayer det.\ BLS, SNARK/Nova & CT Joye--Tunstall \GLV\ + RFC~6979 / hedged nonces \\
+\midrule
+\textbf{MPC Custody \& Bridges} (\curve{DKLS}, Ika \code{dWallet}, Fireblocks, \code{tss-lib}) & \curve{BLS12-381}, \curve{secp256k1}, \curve{P-256} & Co-signer $k_A^{-1}$ unmasking + \GLV/Solinas lifts & Rogue 2PC peer ($0.25\,\mathrm{s}$, Scen.~2); MtA presign $[\gamma_j]G$ timing & Passive chain obs.\ on 2PC/MtA; CT + hedged shares & Local CT \GLV\ + PRF-hedged $k_B$ (never trust peer $k_A$) \\
+\bottomrule
+\end{tabular}\par}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_web3_ecosystem_impact.pdf}
+\caption{Web3 ecosystem risk map and recovery/lock latency comparison. (a)~Protocol risk stratification separating vulnerable randomized-scalar \HNP\ surfaces across \curve{EIP-7951}/\allowbreak\curve{RIP-7212} and Starknet \curve{NIST~P-256} passkey TEEs, Mina \curve{Pallas}, Zcash \curve{ZIP-312} (insider), Aleo/\allowbreak Penumbra/\allowbreak Linea/\allowbreak Celo \curve{BLS12-377}/\allowbreak\curve{BW6-761}, Polkadot \curve{JAM}/\allowbreak\curve{SASSAFRAS} \curve{Bandersnatch}, and \curve{BLS12-381} resharing/\allowbreak\curve{BBS+}/\allowbreak 2PC from provably immune consensus BLS, Verkle, Nova, and SNARK blinding, and constant-time Joye--Tunstall \GLV\ + RFC~6979 stacks ($0/10$ across paired clean/CT controls). (b)~Post-capture CPU GMP-\LLL\ solve latency ($0.237$--$1.983\,\mathrm{s}$) and full end-to-end GPU sieve+\allowbreak\FFT+\allowbreak\LLL\ wall time ($9.5\,\mathrm{min}$ for the $255$-bit \curve{BLS12-381} $G_2$ Domino Avalanche on $4\times$ B200; $56.9\,\mathrm{min}$ for Run~B7; $2.20\,\mathrm{h}$ for Run~S2's $0.6125\mathrm{b}$/limb $B=48$ lock).}
+\label{fig:web3_impact}
+\end{figure}
+
+\smallskip\noindent\textbf{Mandatory engineering mitigations.}
+Three concise rules eliminate every attack vector studied in this paper across production Web3 stacks: (1)~\emph{Replace variable-time \GLV/\GLS\ scalar multiplication} on secret nonces and presigning shares with branchless constant-time regular signed-digit recoding (Joye--Tunstall~\cite{joyetunstall2009}, verified at $0/4$ false positives in Section~\ref{sec:zk_defenses}, alongside $0/6$ clean/RFC~6979 controls in Table~\ref{tab:oncurve} for $0/10$ total) or audited constant-time signing APIs such as \curve{blst}~\cite{blstlib}; (2)~\emph{Derive nonces via RFC~6979~\cite{rfc6979} or domain-separated hedged CSPRNGs} reduced modulo $n$ from at least $\lceil\log_2 n\rceil + 128$ uniform bits, and \emph{never} apply EdDSA secret-key bit-clamping ({\upshape\ttfamily k \&=\ \textasciitilde 7}) or endomorphism nonce reuse ($e_i\equiv\lambda d_i$) to Schnorr, VRF, or \curve{FROST}~\cite{rfc9591} ephemeral scalars (even inside \curve{Banderwagon}, \curve{decaf377}, or \curve{Ristretto255}); and (3)~\emph{Never rely on co-signer nonce masking or ZK proofs of knowledge of $k_A$ to protect a leaking peer} in multiplicative-2PC~\cite{dkls2018,lindell2017} or threshold ceremonies---every participant must enforce local constant-time scalar multiplication and PRF-hedged share generation ($k_B = \mathsf{PRF}(d_B, \mathrm{msg}, \mathrm{aux\_rand})$).
+
+\section{Conclusion and Reproducibility}
+\label{sec:conclusion}
+
+Elliptic curves deployed across Web3 Layer-1/Layer-2 networks, zero-knowledge proof systems, verifiable random functions, threshold custody, and passkey authenticators carry structural algebraic amplifiers---NTT-induced $v_2\in\{32,46,47\}$ slope-$1.0$ collapse (including \curve{BW6-761}'s inherited $4p_{\mathrm{BLS377}}$ base-field CM norm), \curve{NIST~P-256} Solinas polynomial interior windows, cofactor-$4$ $\Z[\sqrt{-2}]$ \curve{Bandersnatch} lattices, and quartic $\Z[\zeta_{12}]$ \fourD-\GLV\ Domino Avalanche---that substantially lower the nonce-leakage threshold required for full key recovery. Across local synthetic benchmarks, these mechanisms enable $0.237$--$1.983\,\mathrm{s}$ on-curve GMP-\LLL\ private-key recoveries up to $377$-bit subgroup orders, $0.03687\,\mathrm{b}$/trace timing-filter extraction, and $0.249\,\mathrm{s}$ multiplicative-2PC co-signer unmasking. In algebraic $\Z/n\Z$ \HNP\ simulations on \curve{BLS12-381} $G_2$, they further enable single-sieve $255$-bit Domino Avalanche recovery alongside NVIDIA B200 trillion-bin prefix locks down to $4\times 2.50\mathrm{b}$ balanced ($+14.115\sigma$), $0.750\mathrm{b}$/limb at $M=512$ ($+18.985\sigma, p_{\mathrm{FWER}}=1.01\times 10^{-67}$), and $0.6125\mathrm{b}$/limb ($2.45/255\textnormal{ bits}=99.039\%$ random) at live $B=48$ ($281.47\mathrm{T}$ bins, $+14.356\sigma, M=2^{28}$). At the same time, deterministic nonce-free consensus BLS signatures and commitment/SNARK blinders remain structurally immune, and branchless constant-time Joye--Tunstall \GLV\ scalar multiplication paired with RFC~6979 or wide-reduced hedged nonces eliminates all tested leakage channels ($0/10$ false positives).
+
+\smallskip\noindent\textbf{Reproducibility.}
+Every algebraic identity, reduced \GLV\ basis valuation, Solinas polynomial multiplier, and $\Z[\zeta_{12}]$ dual-basis expansion in Sections~\ref{sec:prelim}--\ref{sec:4dglv} is stated in closed form and can be verified directly in arbitrary-precision integer and rational arithmetic from the public curve specifications~\cite{bls2003,bn2006,zexe2020,bw6761,pastacurves,bandersnatch2021,sec2}. All empirical metrics in Tables~\ref{tab:atlas}--\ref{tab:web3_matrix} and Figures~\ref{fig:zk_atlas}--\ref{fig:web3_impact} were generated on local synthetic keys via arbitrary-precision C/GMP-\LLL\ and CUDA HBM3e generalized-birthday Wagner and coset-sharded Bailey \FFT\ kernels, cross-checked against $16$ structured JSON benchmark records by an automated verification suite.
+
+{\raggedright
+\IfFileExists{references.bib}{%
+  \bibliographystyle{amsplain}%
+  \bibliography{references}%
+}{%
+  \input{main.bbl}%
+}
+}
+
+\end{document}

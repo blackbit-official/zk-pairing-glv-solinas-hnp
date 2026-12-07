@@ -1,0 +1,64 @@
+{
+  "elapsed_s": 88.13,
+  "zk_2adic_and_pasta_live_hnp": {
+    "bls12_381_k1_lsb_8b": {
+      "old_w1": {
+        "recovered": false,
+        "win_row": null,
+        "lll_iters": 1496,
+        "m_sig": 48,
+        "e_bits_param": 8.0,
+        "elapsed_s": 0.253
+      },
+      "new_2adic_w2": {
+        "recovered": true,
+        "win_row": 1,
+        "lll_iters": 482,
+        "m_sig": 48,
+        "e_bits_param": 8.0,
+        "elapsed_s": 0.252
+      }
+    },
+    "pallas_k1_lsb_8b": {
+      "old_w_std": {
+        "recovered": false,
+        "win_row": null,
+        "lll_iters": 1714,
+        "m_sig": 48,
+        "e_bits_param": 8.3,
+        "elapsed_s": 0.256
+      },
+      "new_2adic_w1": {
+        "recovered": true,
+        "win_row": 1,
+        "lll_iters": 1561,
+        "m_sig": 48,
+        "e_bits_param": 8.3,
+        "elapsed_s": 0.237
+      }
+    },
+    "pallas_k1_msb_10b": {
+      "best_pq": [
+        -2,
+        1
+      ],
+      "e_eff_bits": 9.2075,
+      "old_w1": {
+        "recovered": false,
+        "win_row": null,
+        "lll_iters": 432,
+        "m_sig": 48,
+        "e_bits_param": 9.2,
+        "elapsed_s": 0.25
+      },
+      "new_pasta_cf": {
+        "recovered": true,
+        "win_row": 1,
+        "lll_iters": 2895,
+        "m_sig": 48,
+        "e_bits_param": 9.2,
+        "elapsed_s": 0.247
+      }
+    }
+  }
+}

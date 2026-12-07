@@ -1,0 +1,171 @@
+{
+  "safety": {
+    "local_synthetic_benchmark": true,
+    "mainnet_data_touched": false,
+    "paired_defensive_controls": true
+  },
+  "multiplicative_2pc_ecdsa": {
+    "secp256k1_lindell17_dkls": {
+      "leak": "Party B k_B 8-bit LSB leak masked by uniform Party A k_A (k = k_A * k_B mod n)",
+      "attack_corrupted_cosigner_A": {
+        "recovered": true,
+        "win_row": 1,
+        "m": 52,
+        "dim": 54,
+        "e_bits_param": 6.8,
+        "lll_iters": 3444,
+        "elapsed_s": 0.305
+      },
+      "control_external_observer_no_kA": {
+        "recovered": false,
+        "win_row": null,
+        "m": 52,
+        "dim": 54,
+        "e_bits_param": 6.8,
+        "lll_iters": 1282,
+        "elapsed_s": 0.322
+      },
+      "control_partyB_glv_model_const_time": {
+        "recovered": false,
+        "win_row": null,
+        "m": 52,
+        "dim": 54,
+        "e_bits_param": 6.8,
+        "lll_iters": 2483,
+        "elapsed_s": 0.321
+      }
+    },
+    "bls12_381_g1_2pc_glv": {
+      "e_eff": 8.0,
+      "attack_corrupted_cosigner_A": {
+        "recovered": true,
+        "win_row": 1,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.5,
+        "lll_iters": 1570,
+        "elapsed_s": 0.249
+      },
+      "control_external_observer": {
+        "recovered": false,
+        "win_row": null,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.5,
+        "lll_iters": 3135,
+        "elapsed_s": 0.235
+      },
+      "control_partyB_const_time": {
+        "recovered": false,
+        "win_row": null,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.5,
+        "lll_iters": 3076,
+        "elapsed_s": 0.24
+      }
+    }
+  },
+  "pairing_hnp_timing_filter": {
+    "bls12_381_g1": {
+      "bits_per_trace": 0.03687,
+      "M_total_traces": 14197,
+      "M_filtered": 52,
+      "e_eff": 8.0,
+      "attack_2adic_filter": {
+        "recovered": true,
+        "win_row": 1,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.5,
+        "lll_iters": 3886,
+        "elapsed_s": 0.248
+      },
+      "control_legacy_w1": {
+        "recovered": false,
+        "win_row": null,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.5,
+        "lll_iters": 3634,
+        "elapsed_s": 0.245
+      },
+      "control_joye_tunstall_const_time": {
+        "recovered": false,
+        "win_row": null,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.5,
+        "lll_iters": 3269,
+        "elapsed_s": 0.242
+      }
+    },
+    "bls12_377": {
+      "bits_per_trace": 0.03687,
+      "M_total_traces": 9145,
+      "M_filtered": 52,
+      "e_eff": 7.5,
+      "attack_2adic_filter": {
+        "recovered": true,
+        "win_row": 1,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.0,
+        "lll_iters": 3906,
+        "elapsed_s": 0.248
+      },
+      "control_legacy_w1": {
+        "recovered": false,
+        "win_row": null,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.0,
+        "lll_iters": 3589,
+        "elapsed_s": 0.245
+      },
+      "control_joye_tunstall_const_time": {
+        "recovered": false,
+        "win_row": null,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.0,
+        "lll_iters": 2292,
+        "elapsed_s": 0.238
+      }
+    },
+    "bw6_761": {
+      "bits_per_trace": 0.03687,
+      "M_total_traces": 18843,
+      "M_filtered": 80,
+      "e_eff": 7.632,
+      "attack_2adic_filter": {
+        "recovered": true,
+        "win_row": 76,
+        "m": 76,
+        "dim": 78,
+        "e_bits_param": 7.132,
+        "lll_iters": 3416,
+        "elapsed_s": 1.819
+      },
+      "control_legacy_w1": {
+        "recovered": false,
+        "win_row": null,
+        "m": 76,
+        "dim": 78,
+        "e_bits_param": 7.132,
+        "lll_iters": 996,
+        "elapsed_s": 1.795
+      },
+      "control_joye_tunstall_const_time": {
+        "recovered": false,
+        "win_row": null,
+        "m": 76,
+        "dim": 78,
+        "e_bits_param": 7.132,
+        "lll_iters": 1970,
+        "elapsed_s": 1.817
+      }
+    }
+  },
+  "total_elapsed_s": 11.72
+}

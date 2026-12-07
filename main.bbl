@@ -1,0 +1,236 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{g6k2019}
+Martin~R. Albrecht, L{\'e}o Ducas, Gottfried Herold, Elena Kirshanova,
+  Eamonn~W. Postlethwaite, and Marc Stevens, \emph{The general sieve kernel and
+  new records in lattice reduction}, Advances in Cryptology---EUROCRYPT 2019,
+  Part~II, Lecture Notes in Computer Science, vol. 11477, Springer, 2019,
+  pp.~717--746.
+
+\bibitem{albrechtheninger2021}
+Martin~R. Albrecht and Nadia Heninger, \emph{On bounded distance decoding with
+  predicate: Breaking the ``lattice barrier'' for the {Hidden Number Problem}},
+  Advances in Cryptology---EUROCRYPT 2021, Part~II, Lecture Notes in Computer
+  Science, vol. 12696, Springer, 2021, pp.~528--558.
+
+\bibitem{aranha2014glv}
+Diego~F. Aranha, Pierre-Alain Fouque, Beno{\^i}t G{\'e}rard, Jean-Gabriel
+  Kammerer, Mehdi Tibouchi, and Jean-Christophe Zapalowicz, \emph{{GLV}/{GLS}
+  decomposition, power analysis, and attacks on {ECDSA} signatures with
+  single-bit nonce bias}, Advances in Cryptology---ASIACRYPT 2014, Part~I,
+  Lecture Notes in Computer Science, vol. 8873, Springer, 2014, pp.~262--281.
+
+\bibitem{ladderleak2020}
+Diego~F. Aranha, Felipe~Rodrigues Novaes, Akira Takahashi, Mehdi Tibouchi, and
+  Yuval Yarom, \emph{{LadderLeak}: Breaking {ECDSA} with less than one bit of
+  nonce leakage}, Proceedings of the 2020 ACM SIGSAC Conference on Computer and
+  Communications Security (CCS '20), ACM, 2020, pp.~225--242.
+
+\bibitem{arkworks}
+{arkworks contributors}, \emph{\texttt{arkworks} (\texttt{ark-ec},
+  \texttt{ark-bn254}, \texttt{ark-bls12-381}, \texttt{ark-bls12-377},
+  \texttt{ark-bw6-761}) v0.5.0}, GitHub repository, October 2024,
+  \url{https://github.com/arkworks-rs/algebra}.
+
+\bibitem{bls2003}
+Paulo S. L.~M. Barreto, Ben Lynn, and Michael Scott, \emph{Constructing
+  elliptic curves with prescribed embedding degrees}, Security in Communication
+  Networks---SCN 2002, Lecture Notes in Computer Science, vol. 2576, Springer,
+  2003, pp.~257--267.
+
+\bibitem{bn2006}
+Paulo S. L.~M. Barreto and Michael Naehrig, \emph{Pairing-friendly elliptic
+  curves of prime order}, Selected Areas in Cryptography---SAC 2005, Lecture
+  Notes in Computer Science, vol. 3897, Springer, 2006, pp.~319--331.
+
+\bibitem{eip7951}
+Carl Beekhuizen, Ula{\c{s}} Erdo{\u{g}}an, and Do{\u{g}}an Alpaslan,
+  \emph{{EIP-7951}: Precompile for \texttt{secp256r1} curve support
+  (superseding {RIP-7212})}, Ethereum Improvement Proposals, 2025,
+  \url{https://eips.ethereum.org/EIPS/eip-7951}.
+
+\bibitem{bleichenbacher2000}
+Daniel Bleichenbacher, \emph{On the generation of {DSA} one-time keys}, Rump
+  Session of CRYPTO 2000, 2000.
+
+\bibitem{bonehvenkatesan1996}
+Dan Boneh and Ramarathnam Venkatesan, \emph{Hardness of computing the most
+  significant bits of secret keys in {Diffie--Hellman} and related schemes},
+  Advances in Cryptology---CRYPTO '96, Lecture Notes in Computer Science, vol.
+  1109, Springer, 1996, pp.~129--142.
+
+\bibitem{zexe2020}
+Sean Bowe, Alessandro Chiesa, Matthew Green, Ian Miers, Pratyush Mishra, and
+  Howard Wu, \emph{{ZEXE}: Enabling decentralized private computation}, 2020
+  IEEE Symposium on Security and Privacy (S\&P), IEEE, 2020, pp.~947--964.
+
+\bibitem{ringvrf2023}
+Jeffrey Burdges, Oana Ciobotaru, Handan {K{\i}l{\i}n{\c{c}} Alper}, Alistair
+  Stewart, and Sergey Vasilyev, \emph{Ring verifiable random functions and
+  zero-knowledge continuations}, IACR Cryptology ePrint Archive, Report
+  2023/002, 2023, \url{https://eprint.iacr.org/2023/002}.
+
+\bibitem{cassels1997}
+J.~W.~S. Cassels, \emph{An introduction to the geometry of numbers}, Classics
+  in Mathematics, Springer, 1997.
+
+\bibitem{rfc9591}
+Deirdre Connolly, Chelsea Komlo, Ian Goldberg, and Christopher~A. Wood,
+  \emph{The flexible round-optimized {Schnorr} threshold ({FROST}) protocol for
+  two-round {Schnorr} signatures}, RFC 9591, RFC Editor, June 2024.
+
+\bibitem{gnarkcrypto}
+{Consensys}, \emph{\texttt{gnark-crypto} v0.22.0: Fast cryptographic primitives
+  in {Go}}, GitHub repository, October 2026,
+  \url{https://github.com/Consensys/gnark-crypto}.
+
+\bibitem{dkls2018}
+Jack Doerner, Yashvanth Kondi, Eysa Lee, and abhi shelat, \emph{Secure
+  two-party threshold {ECDSA} from {ECDSA} assumptions}, 2018 IEEE Symposium on
+  Security and Privacy (S\&P), IEEE, 2018, pp.~980--997.
+
+\bibitem{bw6761}
+Youssef {El Housni} and Aurore Guillevic, \emph{Optimized and secure
+  pairing-friendly elliptic curves suitable for one layer proof composition},
+  Cryptology and Network Security---CANS 2020, Lecture Notes in Computer
+  Science, vol. 12579, Springer, 2020, pp.~259--279.
+
+\bibitem{pastacurves}
+{Electric Coin Company}, \emph{\texttt{pasta\_curves} v0.5.2: {Pallas} and
+  {Vesta} elliptic curves for {Halo~2}}, GitHub repository, July 2026, Curves
+  specified by Daira-Emma Hopwood (2020);
+  \url{https://github.com/zcash/pasta_curves}.
+
+\bibitem{plonk2019}
+Ariel Gabizon, Zachary~J. Williamson, and Oana Ciobotaru, \emph{{PLONK}:
+  Permutations over {Lagrange}-bases for oecumenical noninteractive arguments
+  of knowledge}, IACR Cryptology ePrint Archive, Report 2019/953, 2019,
+  \url{https://eprint.iacr.org/2019/953}.
+
+\bibitem{gls2009}
+Steven~D. Galbraith, Xibin Lin, and Michael Scott, \emph{Endomorphisms for
+  faster elliptic curve cryptography on a large class of curves}, Advances in
+  Cryptology---EUROCRYPT 2009, Lecture Notes in Computer Science, vol. 5479,
+  Springer, 2009, pp.~518--535.
+
+\bibitem{glv2001}
+Robert~P. Gallant, Robert~J. Lambert, and Scott~A. Vanstone, \emph{Faster point
+  multiplication on elliptic curves with efficient endomorphisms}, Advances in
+  Cryptology---CRYPTO 2001, Lecture Notes in Computer Science, vol. 2139,
+  Springer, 2001, pp.~190--200.
+
+\bibitem{groth2016}
+Jens Groth, \emph{On the size of pairing-based non-interactive arguments},
+  Advances in Cryptology---EUROCRYPT 2016, Part~II, Lecture Notes in Computer
+  Science, vol. 9666, Springer, 2016, pp.~305--326.
+
+\bibitem{zcashspec}
+Daira-Emma Hopwood, Sean Bowe, Taylor Hornby, and Nathan Wilcox, \emph{{Zcash}
+  protocol specification ({Orchard} \texttt{RedPallas} and {Sapling}
+  \texttt{RedJubjub})}, Tech. Report Version 2024.5.1, Electric Coin Company,
+  2024, \url{https://zips.z.cash/protocol/protocol.pdf}.
+
+\bibitem{howgravesmart2001}
+Nick Howgrave-Graham and Nigel~P. Smart, \emph{Lattice attacks on digital
+  signature schemes}, Designs, Codes and Cryptography \textbf{23} (2001),
+  no.~3, 283--290.
+
+\bibitem{minerva2020}
+Jan Jan{\v{c}}{\'a}r, Vladim{\'i}r Sedl{\'a}{\v{c}}ek, Petr {\v{S}}venda, and
+  Marek S{\'y}s, \emph{{Minerva}: The curse of {ECDSA} nonces}, IACR
+  Transactions on Cryptographic Hardware and Embedded Systems (TCHES)
+  \textbf{2020} (2020), no.~4, 281--308.
+
+\bibitem{rfc8032}
+Simon Josefsson and Ilari Liusvaara, \emph{{Edwards}-curve digital signature
+  algorithm ({EdDSA})}, RFC 8032, RFC Editor, January 2017.
+
+\bibitem{joyetunstall2009}
+Marc Joye and Michael Tunstall, \emph{Exponent recoding and regular
+  exponentiation algorithms}, Progress in Cryptology---AFRICACRYPT 2009,
+  Lecture Notes in Computer Science, vol. 5580, Springer, 2009, pp.~334--349.
+
+\bibitem{frost2020}
+Chelsea Komlo and Ian Goldberg, \emph{{FROST}: Flexible round-optimized
+  {Schnorr} threshold signatures}, Selected Areas in Cryptography---SAC 2020,
+  Lecture Notes in Computer Science, vol. 12804, Springer, 2021, pp.~34--65.
+
+\bibitem{kothapalli2022nova}
+Abhiram Kothapalli, Srinath Setty, and Ioanna Tzialla, \emph{{Nova}: Recursive
+  zero-knowledge arguments from folding schemes}, Advances in
+  Cryptology---CRYPTO 2022, Part~IV, Lecture Notes in Computer Science, vol.
+  13510, Springer, 2022, pp.~359--388.
+
+\bibitem{lll1982}
+Arjen~K. Lenstra, Hendrik~W. Lenstra, Jr., and L{\'a}szl{\'o} Lov{\'a}sz,
+  \emph{Factoring polynomials with rational coefficients}, Mathematische
+  Annalen \textbf{261} (1982), no.~4, 515--534.
+
+\bibitem{lindell2017}
+Yehuda Lindell, \emph{Fast secure two-party {ECDSA} signing}, Advances in
+  Cryptology---CRYPTO 2017, Part~II, Lecture Notes in Computer Science, vol.
+  10402, Springer, 2017, pp.~613--644.
+
+\bibitem{bandersnatch2021}
+Simon Masson, Antonio Sanso, and Zhenfei Zhang, \emph{{Bandersnatch}: A fast
+  elliptic curve built over the {BLS12-381} scalar field}, IACR Cryptology
+  ePrint Archive, Report 2021/1152, 2021,
+  \url{https://eprint.iacr.org/2021/1152}.
+
+\bibitem{matzov2022}
+{MATZOV}, \emph{Report on the security of {LWE}: Improved dual lattice attack},
+  Zenodo Technical Report, 2022, \url{https://doi.org/10.5281/zenodo.6412487}.
+
+\bibitem{tpmfail2020}
+Daniel Moghimi, Berk Sunar, Thomas Eisenbarth, and Nadia Heninger,
+  \emph{{TPM-FAIL}: {TPM} meets timing and lattice attacks}, Proceedings of the
+  29th USENIX Security Symposium (USENIX Security '20), USENIX Association,
+  2020, pp.~2057--2073.
+
+\bibitem{nguyen2003}
+Phong~Q. Nguyen and Igor~E. Shparlinski, \emph{The insecurity of the elliptic
+  curve digital signature algorithm with partially known nonces}, Designs,
+  Codes and Cryptography \textbf{30} (2003), no.~2, 201--217.
+
+\bibitem{nguyenstehle2009}
+Phong~Q. Nguyen and Damien Stehl{\'e}, \emph{Low-dimensional lattice basis
+  reduction revisited}, ACM Transactions on Algorithms \textbf{5} (2009),
+  no.~4, 46:1--46:48.
+
+\bibitem{rfc6979}
+Thomas Pornin, \emph{Deterministic usage of the digital signature algorithm
+  ({DSA}) and elliptic curve digital signature algorithm ({ECDSA})}, RFC 6979,
+  RFC Editor, August 2013.
+
+\bibitem{silverman2009}
+Joseph~H. Silverman, \emph{The arithmetic of elliptic curves}, 2nd ed.,
+  Graduate Texts in Mathematics, vol. 106, Springer, 2009.
+
+\bibitem{solinas1999}
+Jerome~A. Solinas, \emph{Generalized {Mersenne} numbers}, Tech. Report CORR
+  99-39, Centre for Applied Cryptographic Research, University of Waterloo,
+  1999.
+
+\bibitem{sec2}
+{Standards for Efficient Cryptography Group}, \emph{{SEC 2}: Recommended
+  elliptic curve domain parameters}, Standard Version 2.0, Certicom Research,
+  January 2010, \url{https://www.secg.org/sec2-v2.pdf}.
+
+\bibitem{blstlib}
+{Supranational}, \emph{\texttt{blst} v0.3.17: Multilingual {BLS12-381}
+  signature library}, GitHub repository, July 2026,
+  \url{https://github.com/supranational/blst}.
+
+\bibitem{wagner2002}
+David Wagner, \emph{A generalized birthday problem}, Advances in
+  Cryptology---CRYPTO 2002, Lecture Notes in Computer Science, vol. 2442,
+  Springer, 2002, pp.~288--304.
+
+\end{thebibliography}

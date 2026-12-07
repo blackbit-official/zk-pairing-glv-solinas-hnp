@@ -1,0 +1,49 @@
+{
+  "mode": "all4_3b",
+  "M": 160,
+  "m_sub": 30,
+  "R_arms": 112,
+  "B_bits": 44,
+  "B_fft": 34,
+  "scale_shift": 6,
+  "bkz": 80,
+  "d_sieve": 88,
+  "target_N": 524288,
+  "zero_sum": false,
+  "total_K": 58733054,
+  "min_cnorm": 12.45,
+  "p01_cnorm": 15.33,
+  "med_cnorm": 16.523,
+  "t_crit_999": 8.2895,
+  "sweep": [
+    {
+      "weight": "exact_4d_prodsinc",
+      "theo_SNR": 8.7905,
+      "Z_at_d_true": 13.7165,
+      "max_Z_re": 13.7165,
+      "max_ray_snr": 19.046,
+      "matched_null_Z_re": 7.4479,
+      "z_true": 2465087093278,
+      "best_z_re": 2465087093278,
+      "bin_err": 0,
+      "key_locked": true,
+      "fft_s": 59.085
+    },
+    {
+      "weight": "gauss_e3.00",
+      "theo_SNR": null,
+      "Z_at_d_true": 13.7228,
+      "max_Z_re": 13.7228,
+      "max_ray_snr": 19.0572,
+      "matched_null_Z_re": 7.4747,
+      "z_true": 2465087093278,
+      "best_z_re": 2465087093278,
+      "bin_err": 0,
+      "key_locked": true,
+      "fft_s": 59.486
+    }
+  ],
+  "verdict": "BROKEN & KEY-LOCKED! (bin_err=0/17,592,186,044,416, +6.27s over null)",
+  "elapsed_s": 1437.77,
+  "synthetic_throwaway_keys_only": true
+}

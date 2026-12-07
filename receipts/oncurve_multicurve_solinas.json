@@ -1,0 +1,270 @@
+{
+  "deterministic_seeding": "sha256",
+  "safety": {
+    "local_synthetic_benchmark": true,
+    "mainnet_data_touched": false,
+    "paired_legacy_and_defensive_controls": true
+  },
+  "multicurve_solinas_oncurve": {
+    "nist_p256_solinas_byte18": {
+      "curve": "NIST P-256 (y^2=x^3-3x+b)",
+      "scheme": "ECDSA (FIPS 186-4)",
+      "leak": "interior byte 18 zero (bits 144..151, 104b below MSB)",
+      "e_eff_theory": 8.0,
+      "on_curve_sigs_verified": 13,
+      "attack_solinas": {
+        "recovered": true,
+        "win_row": 1,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.5,
+        "lll_iters": 3989,
+        "elapsed_s": 0.267
+      },
+      "control_legacy_w1": {
+        "recovered": false,
+        "win_row": null,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.5,
+        "lll_iters": 3292,
+        "elapsed_s": 0.267
+      },
+      "control_clean_rfc6979": {
+        "recovered": false,
+        "win_row": null,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.5,
+        "lll_iters": 3127,
+        "elapsed_s": 0.268
+      }
+    },
+    "bandersnatch_schnorr": {
+      "curve": "Bandersnatch (Twisted Edwards a=-5, j=8000, D=-8, h=4)",
+      "scheme": "Schnorr",
+      "v2_basis": [
+        0,
+        3,
+        3,
+        1
+      ],
+      "msb_12b0b": {
+        "e_eff": 5.795,
+        "uv": [
+          -21,
+          2
+        ],
+        "on_curve_ver": 8,
+        "attack": {
+          "recovered": true,
+          "win_row": 57,
+          "m": 56,
+          "dim": 58,
+          "e_bits_param": 5.295,
+          "lll_iters": 991,
+          "elapsed_s": 0.446
+        },
+        "control_legacy_w1": {
+          "recovered": false,
+          "win_row": null,
+          "m": 56,
+          "dim": 58,
+          "e_bits_param": 3.0,
+          "lll_iters": 3347,
+          "elapsed_s": 0.435
+        },
+        "control_clean": {
+          "recovered": false,
+          "win_row": null,
+          "m": 56,
+          "dim": 58,
+          "e_bits_param": 5.295,
+          "lll_iters": 2871,
+          "elapsed_s": 0.421
+        }
+      },
+      "msb_10b0b_e_eff_theory": {
+        "e_eff": 5.214,
+        "uv": [
+          -21,
+          2
+        ]
+      },
+      "lsb_10b": {
+        "e_eff": 5.837,
+        "uv": [
+          -17,
+          -4
+        ],
+        "on_curve_ver": 7,
+        "attack": {
+          "recovered": false,
+          "win_row": null,
+          "m": 72,
+          "dim": 74,
+          "e_bits_param": 5.337,
+          "lll_iters": 755,
+          "elapsed_s": 0.921
+        },
+        "control_legacy_w1": {
+          "recovered": false,
+          "win_row": null,
+          "m": 72,
+          "dim": 74,
+          "e_bits_param": 5.337,
+          "lll_iters": 2940,
+          "elapsed_s": 0.916
+        },
+        "control_clean": {
+          "recovered": false,
+          "win_row": null,
+          "m": 72,
+          "dim": 74,
+          "e_bits_param": 5.337,
+          "lll_iters": 2532,
+          "elapsed_s": 0.884
+        }
+      }
+    },
+    "redpallas_schnorr": {
+      "curve": "Pallas (Zcash Orchard / Mina)",
+      "scheme": "RedPallas Schnorr",
+      "k1_lsb_8b": {
+        "e_eff": 8.292,
+        "on_curve_ver": 7,
+        "attack": {
+          "recovered": true,
+          "win_row": 1,
+          "m": 48,
+          "dim": 50,
+          "e_bits_param": 7.792,
+          "lll_iters": 3567,
+          "elapsed_s": 0.271
+        },
+        "control_legacy_w1": {
+          "recovered": false,
+          "win_row": null,
+          "m": 48,
+          "dim": 50,
+          "e_bits_param": 7.5,
+          "lll_iters": 2478,
+          "elapsed_s": 0.276
+        },
+        "control_clean": {
+          "recovered": false,
+          "win_row": null,
+          "m": 48,
+          "dim": 50,
+          "e_bits_param": 7.792,
+          "lll_iters": 3458,
+          "elapsed_s": 0.274
+        }
+      },
+      "k1_msb_10b": {
+        "e_eff": 9.208,
+        "uv": [
+          -1,
+          2
+        ],
+        "on_curve_ver": 7,
+        "attack": {
+          "recovered": true,
+          "win_row": 1,
+          "m": 48,
+          "dim": 50,
+          "e_bits_param": 8.708,
+          "lll_iters": 3572,
+          "elapsed_s": 0.27
+        },
+        "control_legacy_w1": {
+          "recovered": false,
+          "win_row": null,
+          "m": 48,
+          "dim": 50,
+          "e_bits_param": 7.5,
+          "lll_iters": 3839,
+          "elapsed_s": 0.269
+        },
+        "control_clean": {
+          "recovered": false,
+          "win_row": null,
+          "m": 48,
+          "dim": 50,
+          "e_bits_param": 8.708,
+          "lll_iters": 2001,
+          "elapsed_s": 0.262
+        }
+      }
+    },
+    "bls12_377_ecdsa": {
+      "curve": "BLS12-377 (Aleo / Celo, v2=47)",
+      "scheme": "ECDSA",
+      "v2_n_minus_1": 47,
+      "e_eff": 7.5,
+      "on_curve_ver": 7,
+      "attack": {
+        "recovered": true,
+        "win_row": 1,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.0,
+        "lll_iters": 2880,
+        "elapsed_s": 0.285
+      },
+      "control_legacy_w1": {
+        "recovered": false,
+        "win_row": null,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.5,
+        "lll_iters": 1524,
+        "elapsed_s": 0.269
+      },
+      "control_clean": {
+        "recovered": false,
+        "win_row": null,
+        "m": 48,
+        "dim": 50,
+        "e_bits_param": 7.0,
+        "lll_iters": 2275,
+        "elapsed_s": 0.267
+      }
+    },
+    "bw6_761_ecdsa": {
+      "curve": "BW6-761 (377-bit key, 30 deg CM + v2=46)",
+      "scheme": "ECDSA",
+      "v2_n_minus_1": 46,
+      "e_eff": 7.632,
+      "on_curve_ver": 5,
+      "attack": {
+        "recovered": true,
+        "win_row": 1,
+        "m": 76,
+        "dim": 78,
+        "e_bits_param": 7.132,
+        "lll_iters": 3336,
+        "elapsed_s": 1.983
+      },
+      "control_legacy_w1": {
+        "recovered": false,
+        "win_row": null,
+        "m": 76,
+        "dim": 78,
+        "e_bits_param": 7.5,
+        "lll_iters": 3624,
+        "elapsed_s": 1.919
+      },
+      "control_clean": {
+        "recovered": false,
+        "win_row": null,
+        "m": 76,
+        "dim": 78,
+        "e_bits_param": 7.132,
+        "lll_iters": 3766,
+        "elapsed_s": 1.939
+      }
+    }
+  },
+  "total_elapsed_s": 59.06
+}

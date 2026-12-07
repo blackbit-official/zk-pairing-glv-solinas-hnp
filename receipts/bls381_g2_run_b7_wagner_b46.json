@@ -1,0 +1,45 @@
+{
+  "safety": {
+    "local_synthetic_benchmark": true,
+    "mainnet_data_touched": false
+  },
+  "n_gpus": 2,
+  "run_b7_bls_250b_b46": {
+    "label": "BLS12-381_G2_all4_2.50b_B46",
+    "curve": "bls12_381",
+    "mode": 2,
+    "e_param": 2.5,
+    "e_lsb": 0,
+    "M_total": 268435456,
+    "L_levels": 6,
+    "weight_w": 128,
+    "b0": 27,
+    "step": 29,
+    "N_cap": 395000000,
+    "B": 46,
+    "R_trees": 256,
+    "K_total": 72660921,
+    "amp1": 0.949383,
+    "amp_w_theo": 0.0012956567609536422,
+    "emp_amp_16k": 0.005512,
+    "theo_snr": 15.619,
+    "wagner_s": 1688.5,
+    "fft": {
+      "max_Z_int": 14.1152,
+      "max_Z_half": null,
+      "best_Z_re": 14.1152,
+      "best_grid": "int_bin",
+      "best_z_pos": 16531903263044.0,
+      "z_true_exact": 16531903263044.492,
+      "bin_err": 0.4922,
+      "null_max_Z": 7.9386,
+      "null_return_argmax_false_verified": true,
+      "t_crit_999_1x": 8.4529,
+      "t_crit_999_2x": 8.5334,
+      "t_crit_999_eff": 8.4529,
+      "p_FWER_eff": 0.0,
+      "fwer_999_locked": true
+    },
+    "elapsed_s": 3416.83
+  }
+}

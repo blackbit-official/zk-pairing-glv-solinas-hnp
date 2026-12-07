@@ -1,0 +1,28 @@
+================================================================================
+ARXIV SUBMISSION METADATA (READY TO PASTE)
+Archive file to upload: arxiv_submission.tar.gz
+================================================================================
+
+Title:
+Endomorphism, 2-Adic, and Solinas Lattice Cryptanalysis of the Hidden Number Problem on Pairing, Cycle, and Passkey Curves
+
+Authors:
+Ahmad Shadid (BlackBit)
+
+Contact Email:
+5@blackbit.sh
+
+Primary Category:
+cs.CR (Cryptography and Security)
+
+Optional Cross-List Category:
+math.NT (Number Theory)
+
+MSC-class:
+94A60, 11G05, 11R18, 11Y16
+
+Comments:
+26 pages, 7 figures, 5 tables
+
+Abstract (1846 / 1920 characters):
+Elliptic curves across Web3, ZK systems, VRFs, MPC, and passkeys (BLS12-381 $G_1/G_2$, BLS12-377, 377-bit BW6-761, Pallas/Vesta, RedPallas, BN254, Grumpkin, Bandersnatch, and NIST P-256/secp256r1) pair GLV/GLS endomorphisms with 2-adic NTT orders or Solinas primes. Separating immune deterministic BLS and SNARK blinding, we prove five results for randomized-nonce Hidden Number Problem (HNP) protocols: (1) the ZK 2-Adicity Dichotomy, where NTT cycles (Pallas/Vesta), BLS curves (BLS12-381, BLS12-377), and outer chains (BW6-761, $n_{\mathrm{BW6}}=p_{\mathrm{BLS377}}$) collapse to slope-1.0 ($v_2\in\{32,46,47\}$, $e_{\mathrm{eff}}=e+O(1)$) while BN254 escapes to $e/2$; (2) $\mathbb{Z}[\sqrt{-2}]$ unification and clamping hazards for cofactor-4 Bandersnatch and quotients (Banderwagon, decaf377, Ristretto255); (3) Solinas polynomials restoring the upper 128b of NIST P-256 ($4\times$ naive); (4) quaternion/rank-3 obstructions and the $\mathbb{Z}[\zeta_{12}]$ 4D-GLV dual basis on BLS12-381 $G_2$ ($4\times$ 2-adic amplification on 4 limbs, $6\times$ rotation); and (5) zero-sieve $4B$-bit multi-spectrum extraction. Local synthetic benchmarks verify 0.237-1.983 s on-curve GMP-LLL recoveries on seven curves up to 377-bit BW6-761. On BLS12-381 $G_2$, simulations yield a 255-bit single-sieve Domino Avalanche (400.1 s sieve, 0.816 s LLL) and B200 locks at $4\times 2.50\mathrm{b}$ ($+14.115\sigma$), 0.750b/limb ($M=512, +18.985\sigma, p_{\mathrm{FWER}}=1.01\times 10^{-67}$), and 0.6125b/limb (99.039% random, $B=48, 281.47\mathrm{T}$ bins, $+14.356\sigma$), plus 0.03687 b/trace timing extraction and 0.249 s 2PC unmasking. Constant-time Joye-Tunstall GLV and RFC 6979 nonces mitigate all vectors (0/10 controls) across Ethereum (EIP-7951/RIP-7212, DVT/DKG), Mina, Zcash, Aleo, Penumbra, Linea/Celo, Polkadot, Aztec, Solana, and Starknet.
